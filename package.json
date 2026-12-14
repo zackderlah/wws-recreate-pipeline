@@ -22,7 +22,9 @@
     "screenshot:ingestion": "node scripts/capture-wws-ingestion.mjs",
     "runner:dry-run": "node runner/cli.mjs --dry-run",
     "runner:test": "node --test runner/test/",
-    "runner:qa": "node runner/qa-cli.mjs"
+    "runner:qa": "node runner/qa-cli.mjs",
+    "isolated:rehearse": "node runner/isolated/rehearse.mjs",
+    "isolated:test": "node --test --test-timeout=90000 runner/test/isolated.test.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",

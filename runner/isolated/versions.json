@@ -1,0 +1,9 @@
+{
+  "note": "Pins reviewed 2026-12-14. supabase CLI is the npm dist-tag v2.stable on that date; the CLI pins its own Docker images, which are recorded after the first rehearsal. Never use @latest.",
+  "supabaseCli": "2.122.1",
+  "node": "20.20.2",
+  "playwright": "1.63.0",
+  "vite": "6.4.3",
+  "wwStudioCommit": "162f828a4f407dc3898cbfdda0acac9bef7e6ccf",
+  "wwStudioNodeEngine": "Astro/WWS dev server runs on the host Node above; WWS package.json engines were not enforced for vite dev"
+}

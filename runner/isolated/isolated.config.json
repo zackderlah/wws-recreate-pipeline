@@ -1,0 +1,62 @@
+{
+  "wwsDir": "/home/johnny/Documents/Codex/2026-10-08/pul/ww-studio",
+  "pipelineDir": "/home/johnny/Documents/web/wws-recreation-pipeline",
+  "prodRefs": [
+    "hghervarqeqibnnususp"
+  ],
+  "blockedHost": "blocked.invalid",
+  "mode": "local",
+  "local": {
+    "apiOrigin": "http://127.0.0.1:54321",
+    "dbPort": 54322,
+    "projectId": "wws-isolated-local",
+    "studioPort": 5173
+  },
+  "neutralizeCron": [
+    "20260916070000_reconcile_subdomain_changes_cron.sql",
+    "20260917100000_reconcile_custom_domain_jobs_cron.sql",
+    "20260917120000_reconcile_unpublish_jobs_cron.sql",
+    "20261004100000_reconcile_publish_jobs_cron.sql",
+    "20261112140000_run_scheduled_blog_posts_cron.sql"
+  ],
+  "neverFireSchedule": "0 0 31 2 *",
+  "urlLiteralAllowlist": [
+    {
+      "file": "20261006170000_site_redirects.sql",
+      "reason": "https:// appears inside a regex that validates redirect targets; no call is made"
+    },
+    {
+      "file": "20261007090000_site_redirects_cap_800.sql",
+      "reason": "same validation regex"
+    }
+  ],
+  "forbiddenEnv": [
+    "^VITE_",
+    "^SUPABASE_",
+    "^NEXT_PUBLIC_",
+    "SERVICE_ROLE",
+    "^DATABASE_URL$",
+    "^PG[A-Z]*$",
+    "^POSTGRES_",
+    "^GH_",
+    "^GITHUB_",
+    "^GOOGLE_",
+    "^AWS_",
+    "^SENTRY_",
+    "^NODE_OPTIONS$",
+    "^NODE_EXTRA_CA_CERTS$",
+    "(^|_)PROXY$",
+    "^NO_PROXY$",
+    "^no_proxy$",
+    "^npm_config_",
+    "^DENO_",
+    "^CLOUDFLARE_",
+    "^WRANGLER_"
+  ],
+  "internalCron": [
+    {
+      "file": "20261008090000_cron_log_purge.sql",
+      "reason": "Reviewed: schedules a SQL-only purge of cron.job_run_details older than 7 days. No net/http, no URL."
+    }
+  ]
+}
