@@ -5,7 +5,8 @@ import { adapters, schedule, workerEnv } from '../lib/providers.mjs';
 const policy = JSON.parse(fs.readFileSync(new URL('../config/policy.json', import.meta.url)));
 
 test('claude is disabled until usage + overage are attested', () => {
-  const r = adapters.claude.probe(policy);
+  const p = structuredClone(policy); p.providers.claude.attestations = { usageChecked: null, paidOverageDisabled: null };
+  const r = adapters.claude.probe(p);
   assert.equal(r.enabled, false);
   assert.ok(r.reasons.some(x => /overage/.test(x)));
 });

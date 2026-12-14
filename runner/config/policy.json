@@ -7,11 +7,32 @@
   "requiredEffort": "medium",
   "providers": {
     "claude": {
-      "allowedModels": ["claude-sonnet-5-5", "claude-opus-5-5"],
-      "attestations": { "usageChecked": null, "paidOverageDisabled": null }
+      "allowedModels": [
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "attestations": {
+        "usageChecked": "2026-12-14",
+        "paidOverageDisabled": "2026-12-14"
+      }
     },
-    "codex": { "allowedModels": [], "attestations": { "usageChecked": null, "paidOverageDisabled": null } },
-    "cursor": { "allowedModels": [], "attestations": { "usageChecked": null, "paidOverageDisabled": null } }
+    "codex": {
+      "allowedModels": [],
+      "attestations": {
+        "usageChecked": null,
+        "paidOverageDisabled": null
+      }
+    },
+    "cursor": {
+      "allowedModels": [],
+      "attestations": {
+        "usageChecked": null,
+        "paidOverageDisabled": null
+      }
+    }
   },
-  "approvedSites": ["Beyond Books Qld", "Academy Basketball"]
+  "approvedSites": [
+    "Beyond Books Qld",
+    "Academy Basketball"
+  ]
 }
