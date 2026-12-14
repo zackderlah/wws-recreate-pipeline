@@ -18,7 +18,7 @@ for (const width of widths) {
   const m = await p.evaluate(() => {
     const find = t => [...document.querySelectorAll('h1,h2,h3,p,a,div,span')].filter(e => e.children.length === 0 || e.tagName.match(/^H|A$/)).find(e => e.textContent.trim().startsWith(t) && e.getBoundingClientRect().height > 0);
     const rect = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y + scrollY), w: Math.round(r.width), h: Math.round(r.height) }; };
-    const imgs = [...document.images].filter(i => /basketball_whistle/.test(i.src)).map(rect);
+    const imgs = [...document.images].filter(i => /basketball_whistle/.test(i.src)).map(rect).filter(r => r.w > 0);
     return { title: rect(find('Academy Basketball Highfields')), phone: rect(find('07 4642 1834')), hero: imgs[0] ?? null, hoops: rect(find('Junior Hoops')), basketball: rect(find('Junior Basketball')), overflow: document.documentElement.scrollWidth - innerWidth, pageH: document.documentElement.scrollHeight };
   });
   const sideBySide = m.hoops && m.basketball ? Math.abs(m.hoops.y - m.basketball.y) < 40 : null;
