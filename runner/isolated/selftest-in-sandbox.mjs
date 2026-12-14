@@ -1,0 +1,30 @@
+// Runs INSIDE the unprivileged sandbox (confined-run.mjs). Prints one JSON object of facts; the offline test asserts on it.
+import fs from 'node:fs';
+import net from 'node:net';
+import dns from 'node:dns/promises';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { inheritedEnvProblems } from './lib/env-guard.mjs';
+import { sandboxProof } from './editor-test.mjs';
+
+const cfg = JSON.parse(fs.readFileSync(new URL('./isolated.config.json', import.meta.url), 'utf8'));
+const otherPort = Number(process.argv[2]);
+const conn = (host, port) => new Promise(r => { const s = net.connect({ host, port }); s.setTimeout(2000, () => { s.destroy(); r(false); }); s.on('connect', () => { s.destroy(); r(true); }); s.on('error', () => r(false)); });
+const out = {};
+out.relayBody = await fetch(`http://127.0.0.1:${process.env.WWS_SANDBOX_API_PORT}/ping`).then(r => r.text()).catch(e => `ERR ${e.message}`);
+out.otherHostPortReachable = await conn('127.0.0.1', otherPort);
+out.externalReachable = await conn('1.1.1.1', 443);
+out.prodDnsResolves = await dns.lookup(`${cfg.prodRefs[0]}.supabase.co`).then(() => true, () => false);
+const project = path.join(cfg.wwsDir, 'project');
+out.envLocalBytes = fs.existsSync(path.join(project, '.env.local')) ? fs.statSync(path.join(project, '.env.local')).size : 'absent';
+out.projectWritable = (() => { try { fs.writeFileSync(path.join(project, '.write-test'), 'x'); return true; } catch { return false; } })();
+out.homeEntries = fs.readdirSync(process.env.HOME);
+out.forbiddenEnv = inheritedEnvProblems(process.env, cfg);
+const { chromium } = createRequire(path.join(cfg.pipelineDir, 'package.json'))('playwright');
+const browser = await chromium.launch({ headless: true, chromiumSandbox: true });
+out.chromiumSandbox = await sandboxProof(browser); await browser.close();
+const { loadConfigFromFile } = await import(createRequire(path.join(project, 'package.json')).resolve('vite'));
+process.env.WWS_ISOLATED_ENV_DIR ??= '/tmp/x';
+const loaded = await loadConfigFromFile({ command: 'serve', mode: 'isolated' }, path.join(project, 'vite.config.ts'), project, undefined, undefined, 'runner').catch(e => ({ error: String(e).slice(0, 200) }));
+out.appViteConfigLoadsReadOnly = !!loaded && !loaded.error; if (loaded?.error) out.viteError = loaded.error;
+console.log(JSON.stringify(out));

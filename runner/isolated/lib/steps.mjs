@@ -68,7 +68,7 @@ export function envFileText({ apiOrigin, anonKey }) {
   return `VITE_SUPABASE_URL=${apiOrigin}\nVITE_SUPABASE_ANON_KEY=${anonKey}\nVITE_SENTRY_DSN=\nVITE_APP_ENV=\n`;
 }
 
-export const netlockRule = subnet => ['iptables', '-I', 'DOCKER-USER', '-s', subnet, '!', '-d', subnet, '-j', 'DROP'];
+export { taggedRule as netlockRule } from './netplan.mjs';
 
 const sh = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, { encoding: 'utf8', ...opts }); return { ok: r.status === 0, out: (r.stdout || '').trim(), err: (r.stderr || '').trim(), status: r.status }; };
 const dbc = cfg => `supabase_db_${cfg.local.projectId}`;

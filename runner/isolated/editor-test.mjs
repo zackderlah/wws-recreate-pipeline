@@ -65,6 +65,16 @@ const findObjects = (pageData, pred) => (pageData ?? []).flatMap(p => (p.section
 const headlineOf = pd => findObjects(pd, o => o.type === 'text' && /Academy Basketball Highfields|Persist test/.test(o.text ?? o.content ?? ''))[0];
 const heroImageOf = pd => findObjects(pd, o => o.type === 'image' && o.slug === '/' && /whistle|hero|Persist|edit-test/i.test(JSON.stringify(o)))[0];
 
+// Proof the Chromium sandbox is really on: the renderer runs under a seccomp filter in its own user namespace.
+export async function sandboxProof(browser) {
+  const probeCtx = await browser.newContext(); const probePage = await probeCtx.newPage(); await probePage.setContent('<p>sandbox probe</p>'); // a renderer must exist to inspect it
+  const cdp = await browser.newBrowserCDPSession(); const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
+  const rows = processInfo.map(i => { try { const st = fs.readFileSync(`/proc/${i.id}/status`, 'utf8'); return { type: i.type, seccomp: /Seccomp:\s*(\d)/.exec(st)?.[1], userns: fs.readlinkSync(`/proc/${i.id}/ns/user`) }; } catch { return { type: i.type }; } });
+  const browserNs = rows.find(r => r.type === 'browser')?.userns, renderer = rows.find(r => r.type === 'renderer');
+  await probeCtx.close();
+  return { active: renderer?.seccomp === '2' && !!renderer.userns && renderer.userns !== browserNs, rows };
+}
+
 async function login(page, tester) {
   await page.goto(`${BASE}/login`); await page.waitForSelector('input[type=password]');
   await page.locator('input[type=email], input[name=email], input[type=text]').first().fill(tester.email);
@@ -86,11 +96,13 @@ async function main() {
   const tester = JSON.parse(fs.readFileSync(path.join(envDir, '..', 'tester.json'), 'utf8'));
   fs.mkdirSync(out, { recursive: true });
   const { chromium } = createRequire(path.join(cfg.pipelineDir, 'package.json'))('playwright');
-  const vite = spawn(process.execPath, [path.join(cfg.wwsDir, 'project/node_modules/vite/bin/vite.js'), '--config', path.join(here, 'vite.config.mjs'), '--port', String(cfg.local.studioPort)],
+  const vite = spawn(process.execPath, [path.join(cfg.wwsDir, 'project/node_modules/vite/bin/vite.js'), '--config', path.join(here, 'vite.config.mjs'), '--configLoader', 'runner', '--port', String(cfg.local.studioPort)],
     { cwd: path.join(cfg.wwsDir, 'project'), env: { PATH: process.env.PATH, HOME: process.env.HOME, WWS_ISOLATED_ENV_DIR: envDir, WWS_ISOLATED_WWS_DIR: cfg.wwsDir }, stdio: ['ignore', 'pipe', 'pipe'] });
   const viteLog = []; vite.stdout.on('data', d => viteLog.push(String(d))); vite.stderr.on('data', d => viteLog.push(String(d)));
   const report = { label: 'Isolated (local) editor test', mode: cfg.mode, marker: MARK, harnessIngestion: {}, persistence: {}, visualQa: {}, guard: {} };
-  const browser = await chromium.launch({ headless: true, args: chromiumArgs({ allowHosts: [] }) });
+  const browser = await chromium.launch({ headless: true, chromiumSandbox: true, args: chromiumArgs({ allowHosts: [] }) }); // Chromium's own sandbox stays ON
+  report.guard.chromiumSandbox = await sandboxProof(browser);
+  if (!report.guard.chromiumSandbox.active) throw new Error('Chromium sandbox is not active; refusing to continue');
   try {
     for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise(r => setTimeout(r, 500)); }
     const newCtx = async () => { const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });

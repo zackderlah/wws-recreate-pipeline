@@ -9,44 +9,48 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { taggedRule } from './lib/netplan.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'isolated.config.json'), 'utf8'));
 const pins = JSON.parse(fs.readFileSync(path.join(here, 'versions.json'), 'utf8'));
 
-export function buildStages({ home = os.homedir(), execPath = process.execPath } = {}) {
+export function buildStages({ home = os.homedir(), execPath = process.execPath, target = 'vm' } = {}) {
   const work = path.join(home, 'wws-isolated-local'), envDir = path.join(work, 'env'), scratch = path.join(work, 'supabase');
-  const sb = (...a) => ['npx', '--yes', `supabase@${pins.supabaseCli}`, ...a];
   const node = f => [execPath, path.join(here, f)];
   const mig = path.join(cfg.wwsDir, 'project/supabase/migrations');
-  const scope = (...cmd) => ['sudo', 'systemd-run', '--scope', '--quiet', `--uid=${process.getuid?.() ?? 1000}`, `--gid=${process.getgid?.() ?? 1000}`, '-p', 'IPAddressDeny=any', '-p', 'IPAddressAllow=127.0.0.0/8', '-p', 'IPAddressAllow=::1', '--', 'env', '-i',
-    `PATH=${process.env.PATH}`, `HOME=${home}`, 'LANG=C.UTF-8', `WWS_ISOLATED_ENV_DIR=${envDir}`, `WWS_ISOLATED_WWS_DIR=${cfg.wwsDir}`, ...cmd];
-  const apiHostPort = cfg.local.apiOrigin.replace('http://', '');
-  return [
+  const confined = (...cmd) => [...node('confined-run.mjs'), `--api-port=${cfg.vm.apiPort}`, `--env-dir=${envDir}`, `--out=${path.join(work, 'report')}`, `--tester=${path.join(work, 'tester.json')}`, '--', ...cmd];
+  const offline = [
     { id: 'pins', title: 'Check pinned tool versions', network: 'none', cmd: node('check-versions.mjs') },
-    { id: 'prepare-sql', title: 'Hash originals, write neutralized scratch migrations (originals only read)', network: 'none', cmd: [...node('prepare-migrations.mjs'), `--src=${mig}`, `--out=${scratch}`] },
-    { id: 'check-sql', title: 'Fail before applying SQL if a production reference or unexpected outbound job remains', network: 'none', cmd: [...node('check-sql.mjs'), `--src=${mig}`, `--out=${scratch}`] },
-    { id: 'docker', title: 'Docker daemon must be running (not installed by this script)', network: 'none', cmd: ['docker', 'info', '--format', '{{.ServerVersion}}'] },
-    { id: 'supabase-config', title: 'Write minimal local config: API/DB/Auth/Storage only, analytics + edge runtime + studio off, signups off', network: 'none', run: 'writeConfig' },
-    { id: 'supabase-start', title: 'Start local stack (Docker daemon pulls images; containers get no migrations yet)', network: 'docker image pull only', cmd: sb('start', '-x', 'studio,imgproxy,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor'), cwd: work },
-    { id: 'netlock-containers', title: 'Block ALL container egress from the stack subnet (host firewall, DOCKER-USER chain); SUDO', network: 'adds a DROP rule', sudo: true, run: 'netlockContainers' },
-    { id: 'verify-container-egress', title: 'Prove the DB container cannot reach the internet; abort if it can', network: 'probe (expected to fail)', run: 'verifyContainerEgress' },
-    { id: 'db-reset', title: 'Apply scratch migrations to the EMPTY local database (never --linked)', network: 'local only', cmd: sb('db', 'reset'), cwd: work },
-    { id: 'verify-sql', title: 'Query: 27 capabilities, buckets, RLS, zero active/outbound cron jobs, functions present', network: 'local only', run: 'verifySql' },
-    { id: 'seed', title: 'Seed one local tester + agency + super_admin profile (refuses non-loopback)', network: 'loopback', run: 'seed' },
-    { id: 'env-file', title: 'Write isolated env dir (local URL + local demo anon key, empty Sentry/app env), mode 600', network: 'none', run: 'writeEnv' },
+    { id: 'prepare-sql', title: 'Hash originals, write neutralized scratch migrations (originals only read)', network: 'none', writes: scratch, cmd: [...node('prepare-migrations.mjs'), `--src=${mig}`, `--out=${scratch}`] },
+    { id: 'check-sql', title: 'Fail before any SQL exists in a database if a production reference or unexpected outbound job remains', network: 'none', cmd: [...node('check-sql.mjs'), `--src=${mig}`, `--out=${scratch}`] },
+  ];
+  if (target === 'host-docker') return [...offline, { id: 'BLOCKED-host-docker', title: 'Host Docker would need a host firewall rule and the CLI network reuse is unproven. Not runnable.', network: 'host firewall', blocked: true,
+    run: 'blocked', show: `rule (not applied): sudo ${taggedRule('<subnet>', cfg.firewallTag).join(' ')}\n    undo (only this tag): node runner/isolated/undo-netlock.mjs --apply` }];
+  return [...offline,
+    { id: 'vm-prereqs', title: 'VM prerequisites: qemu installed, /dev/kvm, a baked image whose sha256 matches the pin (install/bake need your approval; nothing is fetched)', network: 'none', run: 'vmPrereqs' },
+    { id: 'vm-isolation-proof', title: 'PROOF BEFORE START: build the exact qemu argv and assert one NIC, restrict=on, loopback-only forwards (ssh + API), disposable snapshot disk', network: 'none', run: 'vmProof' },
+    { id: 'vm-start', title: 'Boot the VM from that same argv (launcher accepts no extra arguments; re-asserts before exec)', network: 'guest has no route out', cmd: [...node('vm-start.mjs'), '--start'], writes: '~/wws-isolated-vm/qemu.pid' },
+    { id: 'vm-wait', title: 'Wait for ssh on 127.0.0.1 (host -> guest only)', network: 'loopback', run: 'vmWait' },
+    { id: 'vm-push', title: 'Copy the neutralized migrations into the guest', network: 'loopback', run: 'vmPush' },
+    { id: 'vm-stack', title: 'INSIDE the guest: supabase start (images are baked in; the guest cannot pull)', network: 'none (isolated guest)', run: 'vmStack' },
+    { id: 'vm-reset', title: 'INSIDE the guest: apply migrations to the empty database', network: 'none (isolated guest)', run: 'vmReset' },
+    { id: 'vm-verify', title: 'INSIDE the guest: 27 capabilities, buckets, no outbound or active cron, functions present, nothing queued in pg_net', network: 'none', run: 'vmVerify' },
+    { id: 'seed', title: 'Seed one local tester + agency + super_admin profile through the forwarded API (refuses non-loopback)', network: 'loopback', run: 'seed', writes: path.join(work, 'tester.json') },
+    { id: 'env-file', title: 'Write the isolated env dir (local URL, guest demo anon key, empty Sentry/app env), mode 600', network: 'none', run: 'writeEnv', writes: envDir },
     { id: 'preflight', title: 'Fail if inherited env vars exist or the env file/wrapper is unsafe', network: 'none', run: 'preflight' },
-    { id: 'confined-egress-probe', title: 'Inside the loopback-only scope: external targets + production host must fail, local API must work; SUDO', network: 'probe (expected to fail)', sudo: true, cmd: scope(...node('egress-probe.mjs'), `--control=${apiHostPort}`, `--prod-host=${cfg.prodRefs[0]}.supabase.co`) },
-    { id: 'editor-test', title: 'Vite + guarded Playwright inside the loopback-only scope: harness ingestion, edit headline/image, save, reopen in fresh session; SUDO', network: 'loopback only', sudo: true, cmd: scope(...node('editor-test.mjs'), `--env-dir=${envDir}`, `--out=${path.join(work, 'report')}`) },
+    { id: 'sandbox-egress-probe', title: 'Unprivileged bubblewrap sandbox with NO network device: external IPs and the production host must fail, the relayed local API must work', network: 'probe (expected to fail)', cmd: confined(...node('egress-probe.mjs'), '--control=127.0.0.1:54321', `--prod-host=${cfg.prodRefs[0]}.supabase.co`) },
+    { id: 'editor-test', title: 'Same sandbox, Chromium sandbox ON: Vite + guarded Playwright, harness ingestion, edit headline/image, save, reopen in a fresh session', network: 'single relayed port only', cmd: confined(...node('editor-test.mjs'), `--env-dir=${envDir}`, `--out=${path.join(work, 'report')}`), writes: path.join(work, 'report') },
+    { id: 'vm-stop', title: 'Stop the VM; its disk used snapshot=on so every write is discarded', network: 'none', run: 'vmStop' },
   ];
 }
 
-export function planHash(stages) { return crypto.createHash('sha256').update(JSON.stringify({ pins, cfg, stages: stages.map(({ id, title, network, cmd, sudo, run }) => ({ id, title, network, cmd, sudo: !!sudo, run })) })).digest('hex').slice(0, 16); }
+export function planHash(stages) { return crypto.createHash('sha256').update(JSON.stringify({ pins, cfg, stages: stages.map(({ id, title, network, cmd, run, blocked }) => ({ id, title, network, cmd, run, blocked: !!blocked })) })).digest('hex').slice(0, 16); }
 
 export function printPlan(stages) {
   const out = [`Isolated rehearsal plan (LOCAL ONLY) — hash ${planHash(stages)}`, ''];
-  stages.forEach((s, i) => out.push(`${String(i + 1).padStart(2)}. [${s.id}] ${s.title}`, `    network: ${s.network}${s.sudo ? '   (uses sudo)' : ''}`, `    ${s.cmd ? s.cmd.join(' ') : `(internal step: ${s.run})`}`));
-  out.push('', 'Teardown (not automatic): sudo iptables -D DOCKER-USER <the rule printed by netlock-containers>; npx supabase@' + pins.supabaseCli + ' stop');
+  stages.forEach((s, i) => out.push(`${String(i + 1).padStart(2)}. [${s.id}] ${s.title}`, `    network: ${s.network}${s.blocked ? '   BLOCKED' : ''}${s.writes ? `   writes: ${s.writes}` : ''}`, `    ${s.cmd ? s.cmd.join(' ') : (s.show ?? `(internal step: ${s.run})`)}`));
+  out.push('', 'No sudo, no firewall change, no Docker on the host in the VM plan. Teardown: the vm-stop stage (or kill the pid in ~/wws-isolated-vm/qemu.pid).');
   return out.join('\n');
 }
 
@@ -64,13 +68,15 @@ const spawnStage = s => { const [c, ...a] = s.cmd; const r = spawnSync(c, a, { c
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = Object.fromEntries(process.argv.slice(2).map(x => { const m = x.match(/^--([^=]+)(?:=(.*))?$/); return [m?.[1], m?.[2] ?? true]; }));
-  const stages = buildStages();
+  const target = a.target && a.target !== true ? a.target : 'vm';
+  const stages = buildStages({ target });
   console.log(printPlan(stages));
   if (!a.execute) { console.log(`\nReview only. To run: node runner/isolated/rehearse.mjs --execute --plan-hash=${planHash(stages)}`); process.exit(0); }
   if (a['plan-hash'] !== planHash(stages)) { console.error('\n--plan-hash does not match the plan above; refusing to run.'); process.exit(2); }
-  const { makeRunStage } = await import('./lib/steps.mjs');
+  if (stages.some(s => s.blocked)) { console.error('\nThis target is BLOCKED and cannot be executed.'); process.exit(3); }
+  const { makeVmRunStage } = await import('./lib/vm-steps.mjs');
   const work = path.join(os.homedir(), 'wws-isolated-local');
-  const runStage = makeRunStage({ cfg, pins, here, work, envDir: path.join(work, 'env'), spawnStage });
+  const runStage = makeVmRunStage({ cfg, pins, here, work, envDir: path.join(work, 'env'), spawnStage });
   const result = await execute(stages, { runStage });
   console.log(JSON.stringify(result, null, 1)); process.exit(result.ok ? 0 : 1);
 }

@@ -58,5 +58,17 @@
       "file": "20261008090000_cron_log_purge.sql",
       "reason": "Reviewed: schedules a SQL-only purge of cron.job_run_details older than 7 days. No net/http, no URL."
     }
-  ]
+  ],
+  "vm": {
+    "qemu": "qemu-system-x86_64",
+    "image": "~/wws-isolated-vm/wws-isolated-base.qcow2",
+    "imageSha256": null,
+    "memoryMb": 6144,
+    "cpus": 4,
+    "sshPort": 2222,
+    "apiPort": 54321,
+    "sshKey": "~/wws-isolated-vm/id_ed25519",
+    "guestUser": "wws"
+  },
+  "firewallTag": "wws-isolated-rehearsal"
 }

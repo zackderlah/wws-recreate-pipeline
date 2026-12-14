@@ -1,21 +1,20 @@
-# Isolated WWS test environment (first milestone: local only, offline-tested scripts)
+# Isolated WWS test environment (offline-tested scripts; nothing here has been run against a VM, Docker, Supabase or production)
 
-Review, then run later (nothing here has been run against Docker, Supabase or a browser session):
+Preferred target: **disposable VM** (QEMU user-mode network with `restrict=on`). No sudo, no host firewall change, no host Docker.
 
 ```bash
 npm run isolated:rehearse            # prints the plan + hash; runs NOTHING
-npm run isolated:rehearse -- --execute --plan-hash=<hash printed above>
+npm run isolated:rehearse -- --execute --plan-hash=<hash>
+npm run isolated:test                # 26 offline tests, no VM/Docker/DB/production
 ```
 
-Offline tests of the scripts only: `npm run isolated:test` (21 tests; no Docker, no database, no hosted project, no production).
+Why this is "isolated before start": the VM launcher builds its own qemu argv, asserts it (one NIC, `restrict=on`, loopback-only
+ssh + API forwards, `-nodefaults`, snapshot disk) and refuses to exec otherwise. Docker and the database live inside that guest,
+so there is no normal Docker network to fall back to. Host-side Vite/Chromium run unprivileged in bubblewrap with no network
+device; their only path out is one unix-socket relay to the forwarded API port. Chromium's own sandbox stays ON (proved at run time).
 
-| Piece | File |
-|---|---|
-| Hash originals, neutralized scratch migrations | `prepare-migrations.mjs`, `lib/sql.mjs` |
-| Pre-apply gate (prod refs, unexpected outbound) | `check-sql.mjs` |
-| Inherited-env + env-file + wrapper guard | `lib/env-guard.mjs`, `vite.config.mjs` |
-| Browser guard (second line only) | `lib/net-guard.mjs` |
-| Network-level lock + proof | `lib/steps.mjs` (DOCKER-USER rule), `egress-probe.mjs`, `rehearse.mjs` (systemd-run scope) |
-| Local-only seed | `seed-local.mjs` |
-| Real-editor test | `editor-test.mjs` (UNTESTED against the real editor; run `--discover` first) |
-| Pins | `versions.json`, `check-versions.mjs` |
+`--target=host-docker` is BLOCKED (needs a host firewall rule; the CLI's network reuse is unproven). Its tagged rule and the
+tag-only undo (`undo-netlock.mjs`, show-only unless `--apply`) are drafted for review, never applied.
+
+Prerequisites that need your approval (none done): install qemu; bake the guest image (docker + supabase CLI 2.122.1 + images,
+project_id `wws`) in a separate online phase; pin its sha256 in `isolated.config.json`.

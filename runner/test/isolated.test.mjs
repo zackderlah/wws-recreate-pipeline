@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { createRequire } from 'node:module';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { prepare, checkScratch, sha256, listMigrations, scanOutbound } from '../isolated/lib/sql.mjs';
 import { inheritedEnvProblems, envFileProblems, wrapperProblems } from '../isolated/lib/env-guard.mjs';
@@ -16,6 +16,9 @@ import { CONFIG_TOML, evaluateVerify, envFileText, netlockRule } from '../isolat
 import { assertLocalApi, seed } from '../isolated/seed-local.mjs';
 import { versionProblems } from '../isolated/check-versions.mjs';
 import { clipProbe } from '../isolated/editor-test.mjs';
+import { buildVmArgv, assertIsolatedVmArgv, undoPlan, deleteRule, taggedRule } from '../isolated/lib/netplan.mjs';
+import { launchProblems } from '../isolated/vm-start.mjs';
+import { bwrapArgs } from '../isolated/lib/confine.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const iso = path.join(here, '../isolated');
@@ -129,13 +132,20 @@ test('egress probe really passes inside a loopback-only network namespace (bwrap
 
 // ---------- orchestration / steps ----------
 test('pins are exact and match what is installed', () => { assert.deepEqual(versionProblems().problems, []); });
-test('rehearsal: plan is deterministic, review-only by default, refuses a wrong hash before running anything', () => {
-  assert.equal(planHash(buildStages()), planHash(buildStages()));
-  const r = spawnSync(process.execPath, [path.join(iso, 'rehearse.mjs'), '--execute', '--plan-hash=deadbeef'], { encoding: 'utf8' });
-  assert.equal(r.status, 2); assert.match(r.stdout + r.stderr, /refusing to run/);
+test('rehearsal VM plan: no sudo, no host firewall, no host Docker; proof comes before the VM starts; host-docker target is blocked', () => {
+  const stages = buildStages(); const ids = stages.map(s => s.id), flat = JSON.stringify(stages);
+  assert.equal(planHash(stages), planHash(buildStages()));
+  assert.ok(!/sudo|iptables|systemd-run|docker (info|run|network)|supabase@latest|--linked|--db-url/.test(flat), 'no privileged or host-docker construct in the VM plan');
+  assert.ok(ids.indexOf('vm-isolation-proof') < ids.indexOf('vm-start'));
+  assert.ok(ids.indexOf('vm-prereqs') < ids.indexOf('vm-isolation-proof'));
+  assert.ok(ids.indexOf('vm-start') < ids.indexOf('vm-stack') && ids.indexOf('vm-stack') < ids.indexOf('vm-reset'));
+  assert.ok(ids.indexOf('check-sql') < ids.indexOf('vm-start'), 'SQL gate runs before any VM or database exists');
+  const wrong = spawnSync(process.execPath, [path.join(iso, 'rehearse.mjs'), '--execute', '--plan-hash=deadbeef'], { encoding: 'utf8' });
+  assert.equal(wrong.status, 2); assert.match(wrong.stdout + wrong.stderr, /refusing to run/);
   const review = spawnSync(process.execPath, [path.join(iso, 'rehearse.mjs')], { encoding: 'utf8' }); assert.equal(review.status, 0); assert.match(review.stdout, /Review only/);
-  const stages = buildStages(); assert.ok(stages.every(s => !/--linked|--db-url|supabase@latest/.test((s.cmd ?? []).join(' '))));
-  assert.ok(stages.filter(s => s.sudo).length >= 2);
+  const hd = buildStages({ target: 'host-docker' }); assert.ok(hd.some(s => s.blocked));
+  const blocked = spawnSync(process.execPath, [path.join(iso, 'rehearse.mjs'), '--target=host-docker', '--execute', `--plan-hash=${planHash(hd)}`], { encoding: 'utf8' });
+  assert.equal(blocked.status, 3); assert.match(blocked.stderr, /BLOCKED/);
 });
 test('executor stops at the first failing stage', async () => {
   const ran = []; const r = await execute([{ id: 'a' }, { id: 'b' }, { id: 'c' }], { runStage: s => { ran.push(s.id); return { ok: s.id !== 'b', detail: '' }; } });
@@ -146,7 +156,7 @@ test('config + verification helpers', () => {
   const ok = { capabilities: '27', buckets: 'avatars,media-documents,media-images,media-videos', tablesWithoutRls: '', outboundCronJobs: '0', activeNeutralizedJobs: '0', functions: '3', queuedHttp: '0' };
   assert.deepEqual(evaluateVerify(ok).problems, []);
   assert.ok(evaluateVerify({ ...ok, outboundCronJobs: '1' }).problems.length); assert.ok(evaluateVerify({ ...ok, activeNeutralizedJobs: '2' }).problems.length); assert.ok(evaluateVerify({ ...ok, queuedHttp: '3' }).problems.length);
-  assert.deepEqual(netlockRule('172.18.0.0/16'), ['iptables', '-I', 'DOCKER-USER', '-s', '172.18.0.0/16', '!', '-d', '172.18.0.0/16', '-j', 'DROP']);
+  assert.deepEqual(netlockRule('172.18.0.0/16', 'wws-isolated-rehearsal'), ['iptables', '-I', 'DOCKER-USER', '-s', '172.18.0.0/16', '!', '-d', '172.18.0.0/16', '-m', 'comment', '--comment', 'wws-isolated-rehearsal', '-j', 'DROP']);
 });
 test('seed refuses hosted or non-loopback APIs and works against a fake local API', async () => {
   for (const u of ['https://abcdefghijklmnopqrst.supabase.co', 'http://10.0.0.5:54321', 'https://hghervarqeqibnnususp.supabase.co']) assert.throws(() => assertLocalApi(u));
@@ -167,4 +177,61 @@ test('clip probe: detects a button cut off by an overflow-hidden ancestor and pa
   await page.setContent('<div style="overflow:hidden;height:200px"><a href="#" style="display:block;height:60px">07 4642 1834</a></div>');
   assert.equal((await page.evaluate(clipProbe, { tag: 'a', text: '07 4642' })).clipped, false);
   } finally { await browser.close(); }
+});
+
+// ---------- VM isolation proof (pre-start) ----------
+test('VM argv: the built argv passes; every way of giving the guest a route out is rejected', () => {
+  const argv = buildVmArgv(cfg); assert.deepEqual(assertIsolatedVmArgv(argv, cfg), []);
+  const rep = (from, to) => argv.map(a => (a === from ? to : a));
+  const bad = {
+    'restrict off': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')).replace('restrict=on,', '')),
+    'restrict=off': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')).replace('restrict=on', 'restrict=off')),
+    'second netdev': [...argv, '-netdev', 'user,id=n1'], 'tap': rep(argv.find(a => a.startsWith('user,')), 'tap,id=n0'), 'bridge nic': [...argv, '-nic', 'bridge,br=br0'], 'legacy -net': [...argv, '-net', 'nic'],
+    'hostfwd on all interfaces': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')).replace('hostfwd=tcp:127.0.0.1:2222', 'hostfwd=tcp::2222')),
+    'extra forward': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')) + ',hostfwd=tcp:127.0.0.1:8080-:80'),
+    'guestfwd': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')) + ',guestfwd=tcp:10.0.2.100:80-cmd:nc host 80'),
+    'smb share': rep(argv.find(a => a.startsWith('user,')), argv.find(a => a.startsWith('user,')) + ',smb=/home'),
+    'no -nodefaults': argv.filter(a => a !== '-nodefaults'), 'host file share': [...argv, '-virtfs', 'local,path=/home,mount_tag=h,security_model=none'],
+    'persistent disk': rep(argv.find(a => a.startsWith('file=')), argv.find(a => a.startsWith('file=')).replace(',snapshot=on', '')), 'extra nic device': [...argv, '-device', 'e1000,netdev=n0'],
+  };
+  for (const [name, a] of Object.entries(bad)) assert.ok(assertIsolatedVmArgv(a, cfg).length > 0, `should reject: ${name}`);
+});
+test('VM launcher refuses to start without qemu, a pinned and matching image, or kvm; it takes no extra arguments', () => {
+  const none = launchProblems(cfg, { exists: () => false }); assert.ok(none.problems.some(p => /image missing/.test(p)) && none.problems.some(p => /kvm/.test(p)));
+  assert.ok(launchProblems(cfg, { exists: () => true }).problems.some(p => /not pinned/.test(p)));
+  const pinned = { ...cfg, vm: { ...cfg.vm, imageSha256: 'a'.repeat(64) } };
+  assert.ok(launchProblems(pinned, { exists: () => true, hashFile: () => 'b'.repeat(64) }).problems.some(p => /differs/.test(p)));
+  assert.ok(!launchProblems(pinned, { exists: () => true, hashFile: () => 'a'.repeat(64) }).problems.some(p => /differs|pinned|image/.test(p)));
+  const r = spawnSync(process.execPath, [path.join(iso, 'vm-start.mjs'), '--start', '-netdev', 'tap'], { encoding: 'utf8' }); assert.equal(r.status, 2); assert.match(r.stderr, /no extra arguments/);
+  const now = spawnSync(process.execPath, [path.join(iso, 'vm-start.mjs')], { encoding: 'utf8' }); assert.equal(now.status, 1); assert.match(now.stdout + now.stderr, /"started": false/);
+});
+
+// ---------- host firewall path (blocked): tagged rule + undo that touches only that tag ----------
+test('tagged firewall rule and an undo that removes only rules carrying the tag', () => {
+  const tag = cfg.firewallTag, sub = '172.31.99.0/24';
+  assert.equal(taggedRule(sub, tag).join(' '), `iptables -I DOCKER-USER -s ${sub} ! -d ${sub} -m comment --comment ${tag} -j DROP`);
+  const listing = ['-N DOCKER-USER', `-A DOCKER-USER -s ${sub} ! -d ${sub} -m comment --comment ${tag} -j DROP`, '-A DOCKER-USER -s 10.0.0.0/8 -j DROP', '-A DOCKER-USER -m comment --comment other-tool -j RETURN', '-A DOCKER-USER -j RETURN'].join('\n');
+  const cmds = undoPlan(listing, tag); assert.equal(cmds.length, 1); assert.equal(cmds[0].join(' '), deleteRule(sub, tag).join(' '));
+  assert.deepEqual(undoPlan('-A DOCKER-USER -s 10.0.0.0/8 -j DROP\n-A DOCKER-USER -j RETURN', tag), []);
+  const r = spawnSync(process.execPath, [path.join(iso, 'undo-netlock.mjs')], { encoding: 'utf8' }); assert.equal(r.status, 0); assert.match(r.stdout, /List first/); assert.doesNotMatch(r.stdout, /RUN:/);
+});
+
+// ---------- unprivileged sandbox (no sudo): relay, masking, Chromium sandbox ON ----------
+test('sandbox: only the relayed API port works; other host ports, external IPs, DNS and production .env files are unreachable; Chromium sandbox is ON; app config loads read-only', async () => {
+  const api = await serveOnce((q, r) => r.end('pong')), other = await serveOnce((q, r) => r.end('SECRET-OTHER-SERVICE'));
+  const d = tmp('sbx'), envDir = path.join(d, 'env'), out = path.join(d, 'out'); fs.mkdirSync(envDir); fs.mkdirSync(out);
+  // async spawn: the fake host API lives in THIS process and must keep answering while the sandbox runs
+  const stdout = await new Promise((resolve, reject) => { let buf = ''; const c = spawn(process.execPath, [path.join(iso, 'confined-run.mjs'), `--api-port=${api.origin.split(':').pop()}`, `--env-dir=${envDir}`, `--out=${out}`, '--', '/usr/bin/node', path.join(iso, 'selftest-in-sandbox.mjs'), other.origin.split(':').pop()], { env: { PATH: process.env.PATH } });
+    c.stdout.on('data', x => { buf += x; }); c.stderr.on('data', x => { buf += x; }); c.on('close', () => resolve(buf)); setTimeout(() => { c.kill(); reject(new Error('sandbox selftest timed out: ' + buf.slice(-300))); }, 120000); });
+  api.s.close(); other.s.close();
+  const o = JSON.parse(stdout.trim().split('\n').pop());
+  assert.equal(o.relayBody, 'pong'); assert.equal(o.otherHostPortReachable, false); assert.equal(o.externalReachable, false); assert.equal(o.prodDnsResolves, false);
+  assert.ok(o.envLocalBytes === 0 || o.envLocalBytes === 'absent', 'production .env.local is masked'); assert.equal(o.projectWritable, false); assert.deepEqual(o.forbiddenEnv, []);
+  assert.equal(o.chromiumSandbox.active, true, JSON.stringify(o.chromiumSandbox)); assert.equal(o.appViteConfigLoadsReadOnly, true, o.viteError);
+  assert.ok(!o.homeEntries.some(x => /\.ssh|\.config|\.claude|\.aws|\.gnupg/.test(x)), 'HOME is empty');
+});
+test('sandbox args: no sudo, network namespace unshared, user namespace used, no host credential directories mounted', () => {
+  const a = bwrapArgs({ cfg, envDir: '/e', outDir: '/o', relayDir: '/r', runnerDir: path.join(here, '..') });
+  for (const f of ['--unshare-net', '--unshare-user', '--unshare-pid', '--clearenv', '--new-session']) assert.ok(a.includes(f), f);
+  assert.ok(!a.includes('--share-net')); assert.ok(!a.some(x => /\.ssh|\.config\/gh|\.aws|\.claude|\.gnupg|\/home\/[^/]+\/?$/.test(x) && x !== os.homedir()));
 });
