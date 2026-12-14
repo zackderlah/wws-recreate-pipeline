@@ -19,9 +19,13 @@
     "review:prepare": "node scripts/prepare-review.mjs",
     "typecheck": "tsc --noEmit",
     "check:ingestion": "node scripts/check-wws-ingestion.mjs",
-    "screenshot:ingestion": "node scripts/capture-wws-ingestion.mjs"
+    "screenshot:ingestion": "node scripts/capture-wws-ingestion.mjs",
+    "runner:dry-run": "node runner/cli.mjs --dry-run",
+    "runner:test": "node --test runner/test/",
+    "runner:qa": "node runner/qa-cli.mjs"
   },
   "dependencies": {
+    "better-sqlite3": "^12.11.1",
     "chalk": "^5.4.1",
     "fast-glob": "^3.3.3",
     "pixelmatch": "^7.1.0",

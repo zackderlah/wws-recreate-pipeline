@@ -11,3 +11,5 @@ targets/
 .pingfusi/
 
 recreation/ingestion/
+
+runner/state/

@@ -1,0 +1,53 @@
+{
+  "spreadsheetId": "1foCZUNFnbokTUsN8unvJjtJ7O__gWYGSWXvyPDuR8vc",
+  "tabs": [
+    "Migration queue",
+    "Claude prompts"
+  ],
+  "readOnly": true,
+  "fetchedAt": "2026-12-14",
+  "matchedBy": "exact site name (column B)",
+  "note": "Column N \"Approved scope\" is empty for both rows; approval comes from runner/config/policy.json approvedSites (user instruction), not the sheet.",
+  "rows": [
+    {
+      "site": "Academy Basketball",
+      "suggestedQueue": "03  Standard batch",
+      "sourceUrl": "https://www.academybasketball.com.au/",
+      "repoEvidence": "None verified",
+      "observedRoutes": "/; /contact",
+      "layoutToPreserve": "Phone-led header; Junior Hoops, Junior Basketball and Volunteers blocks with fees, ages, schedules and venue; committee beside enquiry",
+      "formsMediaIntegrations": "Public Blue Card link; tel/mail; enquiry form. Registration is copy, not verified online workflow",
+      "acceptance": "Low — Match programme tables/copy on mobile; preserve Blue Card and contact validation in staging",
+      "additionalSources": [
+        "https://www.academybasketball.com.au/contact"
+      ],
+      "publicEvidence": "Working Websites + WebWave on home and contact",
+      "approvedScope": "",
+      "githubRepoUrl": "",
+      "wwsDraftUrl": "",
+      "workStatus": "",
+      "claudePrompt": "Recreate Academy Basketball (https://www.academybasketball.com.au/) as an editable WWS site. Use the live public website as the fidelity reference, not an export or a redesign.\nRoute seeds: /; /contact. Discover remaining real public routes from nav, internal links and sitemap; preserve exact slugs, anchors, titles, metadata and redirects.\nMatch: Phone-led header; Junior Hoops, Junior Basketball and Volunteers blocks with fees, ages, schedules and venue; committee beside enquiry. Use observed fonts, colours, spacing, source imagery, crops and breakpoint behavior; don’t make up missing assets or content.\nKeep: Public Blue Card link; tel/mail; enquiry form. Registration is copy, not verified online workflow. Confirm third-party endpoints before wiring integrations.\nRepo contract: follow my existing WWS GitHub import rules (.cursor/rules/wws-github-import.mdc or matching guide). Use Astro or static HTML, semantic sections and shared nav/footer, route-keyed src/cms/content.json, repo-local /assets/… and no extra wws/ manifest unless my current rules say otherwise. Use one GitHub repository for this site. Check for an existing repo or draft before creating anything.\nQA: Match programme tables/copy on mobile; preserve Blue Card and contact validation in staging. Compare desktop 1440, tablet 1024 and mobile 390 on source, build and WWS draft. Verify a headline and image remain natively editable and survive save/reopen. Flag unsupported features instead of flattening them.\nHand back a buildable repo/commit for me to push to GitHub and import as a private WWS draft, plus a route/redirect map, screenshots, and open gaps. Use isolated staging only. No live form submissions, purchases, publishing, DNS changes or deletions without my manual approval."
+    },
+    {
+      "site": "Beyond Books Qld",
+      "suggestedQueue": "01  Regression test",
+      "sourceUrl": "https://www.beyondbooks.net.au/",
+      "repoEvidence": "beyondbooks-recreation-wws: seven routes rebuilt; prior WWS import known broken.",
+      "observedRoutes": "/; /contact; /why-choose-beyond-books; /bookkeeping; /software-solutions; /streamlining-systems; /about",
+      "layoutToPreserve": "Free Consultation hero; Time/Information/Security blocks; nested services menu; Xero/QuickBooks imagery",
+      "formsMediaIntegrations": "Enquiry-topic select; external software links, tel/mail",
+      "acceptance": "Medium — Reuse beyondbooks-recreation-wws as regression fixture. Check seven routes, native headline/image edit-save-reopen, and staged form routing; verify optimizer availability separately",
+      "additionalSources": [
+        "https://www.beyondbooks.net.au/contact",
+        "https://www.beyondbooks.net.au/software-solutions",
+        "https://www.beyondbooks.net.au/why-choose-beyond-books"
+      ],
+      "publicEvidence": "Working Websites + WebWave. Seven routes rebuilt; prior WWS import broken, not live.",
+      "approvedScope": "",
+      "githubRepoUrl": "",
+      "wwsDraftUrl": "",
+      "workStatus": "",
+      "claudePrompt": "Recreate Beyond Books Qld (https://www.beyondbooks.net.au/) as an editable WWS site. Use the live public website as the fidelity reference, not an export or a redesign.\nRoute seeds: /; /contact; /why-choose-beyond-books; /bookkeeping; /software-solutions; /streamlining-systems; /about. Discover remaining real public routes from nav, internal links and sitemap; preserve exact slugs, anchors, titles, metadata and redirects.\nMatch: Free Consultation hero; Time/Information/Security blocks; nested services menu; Xero/QuickBooks imagery. Use observed fonts, colours, spacing, source imagery, crops and breakpoint behavior; don’t make up missing assets or content.\nKeep: Enquiry-topic select; external software links, tel/mail. Confirm third-party endpoints before wiring integrations.\nRepo contract: follow my existing WWS GitHub import rules (.cursor/rules/wws-github-import.mdc or matching guide). Use Astro or static HTML, semantic sections and shared nav/footer, route-keyed src/cms/content.json, repo-local /assets/… and no extra wws/ manifest unless my current rules say otherwise. Existing work: beyondbooks-recreation-wws: seven routes rebuilt; prior WWS import known broken. Inspect and reuse it where appropriate; do not create a duplicate repo/import.\nQA: Reuse beyondbooks-recreation-wws as regression fixture. Check seven routes, native headline/image edit-save-reopen, and staged form routing; verify optimizer availability separately. Compare desktop 1440, tablet 1024 and mobile 390 on source, build and WWS draft. Verify a headline and image remain natively editable and survive save/reopen. Flag unsupported features instead of flattening them.\nHand back a buildable repo/commit for me to push to GitHub and import as a private WWS draft, plus a route/redirect map, screenshots, and open gaps. Use isolated staging only. No live form submissions, purchases, publishing, DNS changes or deletions without my manual approval."
+    }
+  ]
+}

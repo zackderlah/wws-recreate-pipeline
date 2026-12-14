@@ -1,0 +1,17 @@
+{
+  "maxConcurrentJobs": 2,
+  "maxPerProvider": 1,
+  "maxRepairAttempts": 2,
+  "leaseSeconds": 900,
+  "heartbeatSeconds": 60,
+  "requiredEffort": "medium",
+  "providers": {
+    "claude": {
+      "allowedModels": ["claude-sonnet-5-5", "claude-opus-5-5"],
+      "attestations": { "usageChecked": null, "paidOverageDisabled": null }
+    },
+    "codex": { "allowedModels": [], "attestations": { "usageChecked": null, "paidOverageDisabled": null } },
+    "cursor": { "allowedModels": [], "attestations": { "usageChecked": null, "paidOverageDisabled": null } }
+  },
+  "approvedSites": ["Beyond Books Qld", "Academy Basketball"]
+}
