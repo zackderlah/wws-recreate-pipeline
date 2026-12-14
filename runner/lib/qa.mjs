@@ -15,7 +15,7 @@ async function loadPipeline(pipelineDir) {
 }
 const htmlFor = (siteDir, route) => (route === '/' ? 'index.html' : /\.html$/.test(route) ? route.slice(1) : path.join(route.slice(1), 'index.html'));
 
-export async function runQa({ siteDir, sourceDir, routes, pipelineDir, outDir, allowOrigin = [] }) {
+export async function runQa({ siteDir, sourceDir, routes, pipelineDir, outDir, allowOrigin = [], responsive = true }) {
   const P = await loadPipeline(pipelineDir);
   await fs.mkdir(outDir, { recursive: true });
   const findings = [];
@@ -59,7 +59,7 @@ export async function runQa({ siteDir, sourceDir, routes, pipelineDir, outDir, a
   const browser = await P.playwright.chromium.launch({ headless: true });
   const matrix = [];
   try {
-    for (const route of routes.filter(r => pages[r])) {
+    for (const route of (responsive ? routes : []).filter(r => pages[r])) {
       const slug = P.fileSlug(route);
       for (const [device, width] of Object.entries(WIDTHS)) {
         const tab = await browser.newPage({ viewport: { width, height: 900 } });
