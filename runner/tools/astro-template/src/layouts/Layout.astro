@@ -1,0 +1,25 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/layout.css";
+
+const { site, page, path } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.seo.title}</title>
+    <meta name="description" content={page.seo.description} />
+    <link rel="canonical" href={page.seo.canonical} />
+    {site.fonts.map((href) => (<link rel="stylesheet" href={href} />))}
+  </head>
+  <body class={page.bodyClass}>
+    <Header site={site} path={path} />
+    <main>
+      <slot />
+    </main>
+    <Footer site={site} page={page} path={path} />
+  </body>
+</html>

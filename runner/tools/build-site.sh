@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Build a recreation with project-local Node 22.23.4 in a credential-free sandbox (network only for the npm registry).
+set -e; SITE=$(cd "$1" && pwd); N=${NODE22_DIR:-$(cd "$(dirname "$0")/.." && pwd)/state/tools/node22/node_modules/node}; NPMD=${NPM_DIR:-$(npm root -g)/npm}   # Node 22.23.4: npm i --prefix runner/state/tools/node22 node@22.23.4
+sb() { bwrap --unshare-user --unshare-pid --unshare-ipc --unshare-uts --share-net --die-with-parent --new-session --clearenv --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 --ro-bind /etc/resolv.conf /etc/resolv.conf --ro-bind /etc/hosts /etc/hosts --ro-bind /etc/ssl /etc/ssl --ro-bind /etc/ca-certificates /etc/ca-certificates --ro-bind /etc/nsswitch.conf /etc/nsswitch.conf --proc /proc --dev /dev --tmpfs /tmp --tmpfs $HOME --ro-bind $N /node22 --ro-bind $NPMD /npm --bind $SITE /work --chdir /work --setenv HOME $HOME --setenv PATH /node22/bin:/usr/bin --setenv CI 1 "$@"; }
+[ -d $SITE/node_modules/astro ] || sb /node22/bin/node /npm/bin/npm-cli.js ci --no-audit --no-fund 2>&1 | tail -2
+sb /node22/bin/node node_modules/astro/bin/astro.mjs build 2>&1 | grep -E "error|Error|built in|Complete" | head -10

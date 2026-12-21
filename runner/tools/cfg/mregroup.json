@@ -1,0 +1,76 @@
+{
+ "name": "mregroup",
+ "repoUrl": "https://github.com/zackderlah/mregroup-recreation-wws",
+ "menu": {
+  "desktop": true,
+  "tablet": true,
+  "mobile": true
+ },
+ "verticalMenus": [],
+ "hovers": [
+  {
+   "text": "Find out how",
+   "rect": [
+    851,
+    1469,
+    180,
+    52
+   ],
+   "href": "https://brighte.com.au/homeowners/green-loan",
+   "sameText": false,
+   "after": {
+    "text": ">",
+    "bg": "rgb(0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Contact Us",
+   "rect": [
+    189,
+    1472,
+    201,
+    52
+   ],
+   "href": "/contact",
+   "sameText": false,
+   "after": {
+    "text": ">",
+    "bg": "rgb(0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "0419 701 668",
+   "rect": [
+    466,
+    824,
+    200,
+    52
+   ],
+   "href": "tel:0419 701 668",
+   "sameText": false,
+   "after": {
+    "text": "Call Now",
+    "bg": "rgb(0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "More",
+   "rect": [
+    193,
+    1512,
+    195,
+    45
+   ],
+   "href": "/solar-systems-toowoomba",
+   "sameText": false,
+   "after": {
+    "text": ">",
+    "bg": "rgb(241, 197, 14)",
+    "color": "rgb(255, 255, 255)"
+   }
+  }
+ ]
+}

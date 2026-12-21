@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 const a = Object.fromEntries(process.argv.slice(2).map(x => { const m = x.match(/^--([^=]+)=(.*)$/); return [m[1], m[2]]; }));
-const pipeline = '/home/johnny/Documents/web/wws-recreation-pipeline';
+const pipeline = new URL('../../wws-recreation-pipeline', import.meta.url).pathname;
 const { chromium } = createRequire(pipeline + '/package.json')('playwright');
 const { serve } = await import(pathToFileURL(pipeline + '/scripts/lib/static-server.mjs').href);
 const server = await serve(a.dir); const b = await chromium.launch(); const rows = [];

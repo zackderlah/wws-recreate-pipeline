@@ -1,0 +1,110 @@
+{
+ "name": "windscreenworks",
+ "repoUrl": "https://github.com/zackderlah/windscreenworks-recreation-wws",
+ "menu": {
+  "desktop": false,
+  "tablet": true,
+  "mobile": true
+ },
+ "verticalMenus": [
+  "Repairs"
+ ],
+ "hovers": [
+  {
+   "text": "Free Quote",
+   "rect": [
+    1190,
+    30,
+    130,
+    60
+   ],
+   "href": "/get-free-quote",
+   "sameText": true,
+   "after": {
+    "text": "Free Quote",
+    "bg": "rgb(34, 176, 119)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Repair",
+   "rect": [
+    120,
+    1759,
+    290,
+    250
+   ],
+   "href": "/services?anchorElement=group_10&scrollMargin=140",
+   "sameText": false,
+   "after": {
+    "text": "Repairing your chipped windscreen can be a cheaper alternative than replacing.",
+    "bg": "rgba(34, 176, 119, 0.94)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Automotive Glass Replacement",
+   "rect": [
+    575,
+    1759,
+    290,
+    250
+   ],
+   "href": "/services?anchorElement=group_11&scrollMargin=140",
+   "sameText": false,
+   "after": {
+    "text": "You need it to be safe. As an industry leader in Automotive Glass Replacement.",
+    "bg": "rgb(34, 176, 119)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Remove and Refit",
+   "rect": [
+    1030,
+    1759,
+    290,
+    250
+   ],
+   "href": "/services?anchorElement=group_13&scrollMargin=140",
+   "sameText": false,
+   "after": {
+    "text": "If you need your glass removed for painting, rust or repair, we can accommodate you.",
+    "bg": "rgb(34, 176, 119)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Windscreen Resealing",
+   "rect": [
+    265,
+    2067,
+    290,
+    250
+   ],
+   "href": "/services?anchorElement=group_15&scrollMargin=140",
+   "sameText": false,
+   "after": {
+    "text": "Windscreen Works will always attempt to stop a leak without removing the glass by resealing around the body, aperture or rubber.",
+    "bg": "rgb(34, 176, 119)",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "text": "Sensored Windscreens",
+   "rect": [
+    885,
+    2067,
+    290,
+    250
+   ],
+   "href": "/services?anchorElement=group_23&scrollMargin=140",
+   "sameText": false,
+   "after": {
+    "text": "Many Windscreens on modern cars now have sensors that are mounted to the inside of the Windscreen like rain sensors.",
+    "bg": "rgb(34, 176, 119)",
+    "color": "rgb(255, 255, 255)"
+   }
+  }
+ ]
+}

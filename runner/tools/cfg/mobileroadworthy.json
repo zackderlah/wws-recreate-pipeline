@@ -1,0 +1,28 @@
+{
+ "name": "mobileroadworthy",
+ "repoUrl": "https://github.com/zackderlah/mobileroadworthy-recreation-wws",
+ "menu": {
+  "desktop": false,
+  "tablet": true,
+  "mobile": true
+ },
+ "verticalMenus": [],
+ "hovers": [
+  {
+   "text": "Contact Us",
+   "rect": [
+    220,
+    1694,
+    250,
+    80
+   ],
+   "href": "/contact",
+   "sameText": true,
+   "after": {
+    "text": "Contact Us",
+    "bg": "rgba(110, 148, 158, 0)",
+    "color": "rgb(67, 170, 224)"
+   }
+  }
+ ]
+}
