@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "verifiedAt": "2026-10-13T06:34:06.849Z",
+ "site": "/home/johnny/Documents/web/airlec-recreation-wws/dist",
+ "status": "fail",
+ "limits": {
+  "meanDiff": 0.05,
+  "pageDiff": 0.12,
+  "heightTolerancePx": 2
+ },
+ "pages": 8,
+ "devices": [
+  "desktop 1024",
+  "tablet 768",
+  "mobile 390"
+ ],
+ "liveChecksAt": [
+  "desktop 1280",
+  "tablet 768",
+  "mobile 390"
+ ],
+ "checks": [
+  {
+   "id": "page-heights",
+   "ok": true,
+   "detail": "all 24 page/device renders match the real height"
+  },
+  {
+   "id": "mean-pixel-diff",
+   "ok": false,
+   "detail": "mean 14.4% (limit 5%)",
+   "playbook": "pixel-diff"
+  },
+  {
+   "id": "worst-page-diff",
+   "ok": false,
+   "detail": "12 renders over 12%: about-will-campbell-desktop 15.3%, about-will-campbell-mobile 16.2%, about-will-campbell-tablet 29.6%, airlec-solar-installations-desktop 22.2%, airlec-solar-installations-mobile 22.3%",
+   "playbook": "pixel-diff"
+  },
+  {
+   "id": "recreation-fits-device",
+   "ok": true,
+   "detail": "the recreation fits every WWS device width"
+  },
+  {
+   "id": "links-preserved",
+   "ok": true,
+   "detail": "42 page links preserved as click actions"
+  },
+  {
+   "id": "images-load",
+   "ok": true,
+   "detail": "all visible images load"
+  },
+  {
+   "id": "no-horizontal-overflow",
+   "ok": true,
+   "detail": "no page overflows horizontally"
+  },
+  {
+   "id": "navigation",
+   "ok": true,
+   "detail": "all 6 nav items work (links, dropdown, hamburger)"
+  }
+ ],
+ "approximations": [
+  {
+   "kind": "per-run font size",
+   "count": 1,
+   "examples": [
+    "18px"
+   ]
+  },
+  {
+   "kind": "object straddles the header and content (moved into the content section)",
+   "count": 1,
+   "examples": [
+    "header>section>img#image"
+   ]
+  },
+  {
+   "kind": "form styling (WWS form object ignores source CSS)",
+   "count": 2,
+   "examples": [
+    "main>section>section:2>article:1>form>label:1>span:2>input:1#control,main>section>section:2>article:1>form>label:1>span:2>input:2#control,main>section>section:2>article:1>form>label:2>input#control,main>section>section:2>article:1>form>label:3>input#control,main>section>section:2>article:1>form>label:4>select#control,main>section>section:2>article:1>form>label:5>textarea#control",
+    "main>section>section:2>article:2>form>label:1>span:2>input:1#control,main>section>section:2>article:2>form>label:1>span:2>input:2#control,main>section>section:2>article:2>form>label:2>input#control,main>section>section:2>article:2>form>label:3>input#control,main>section>section:2>article:2>form>label:4>select#control,main>section>section:2>article:2>form>label:5>textarea#control"
+   ]
+  }
+ ],
+ "notVerified": [
+  "fonts: the preview applies the site's self-hosted fonts, so they must also be registered in WWS (licensed Typekit fonts are not self-hosted)",
+  "form submission",
+  "video playback (embedded in the live site only)",
+  "registered custom fonts (must be added in WWS)",
+  "hover/animation states",
+  "deployed WWS importer (this uses the local renderer)"
+ ]
+}

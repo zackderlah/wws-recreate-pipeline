@@ -31,6 +31,13 @@ Preserve:
 - responsive behavior
 - meaningful interactions
 
+## Canvas-safe structure
+Rebuild layout so it imports into the WWS native canvas. Follow the "Canvas-safe layout
+contract" in `.cursor/rules/wws-github-import.mdc`: no fixed/sticky or negative-z layers, no
+px heights copied from screenshots, containers <= 1024 px, real `<img>` heroes, posters for
+embeds, plain registered font names. Match the look with these constructs, not the source's
+mechanics. This overrides any urge to replicate captured CSS literally.
+
 ## Responsive QA
 Validate at:
 - 1440 px

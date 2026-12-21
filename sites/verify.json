@@ -1,0 +1,10 @@
+[
+  {
+    "id": "beyondbooks",
+    "site": "../beyondbooks-recreation-wws/dist"
+  },
+  {
+    "id": "airlec",
+    "site": "../airlec-recreation-wws/dist"
+  }
+]

@@ -134,7 +134,15 @@ const queue = [new URL(startUrl).toString()];
 const seen = new Set<string>();
 const siteManifest: any[] = [];
 const allAssets = new Set<string>();
-const measurements: Record<string, Record<string, unknown>> = {};
+// A long crawl can be interrupted; pages already captured (structure + all three screenshots) are reused.
+// Set WWS_RESUME=0 to recapture everything.
+const measurementsPath = path.join(outRoot, "measurements.json");
+const measurements: Record<string, Record<string, unknown>> =
+  process.env.WWS_RESUME !== "0" && fs.existsSync(measurementsPath) ? JSON.parse(fs.readFileSync(measurementsPath, "utf8")) : {};
+const alreadyCaptured = (dir: string) =>
+  process.env.WWS_RESUME !== "0" &&
+  fs.existsSync(path.join(dir, "structure.json")) &&
+  Object.keys(VIEWPORTS).every((name) => fs.existsSync(path.join(dir, `${name}.png`)));
 
 while (queue.length && seen.size < MAX_PAGES) {
   const url = queue.shift()!;
@@ -143,39 +151,47 @@ while (queue.length && seen.size < MAX_PAGES) {
   console.log(`Capturing ${url}`);
 
   try {
-    await page.setViewportSize(VIEWPORTS.desktop);
-    await page.goto(url, { waitUntil: "domcontentloaded" });
-    await settle(page);
-
-    const data = await extract(page);
     const slug = slugifyUrl(url);
     const pageDir = path.join(outRoot, "pages", slug);
-    ensureDir(pageDir);
-
-    fs.writeFileSync(path.join(pageDir, "dom.html"), await page.content());
-    writeJson(path.join(pageDir, "structure.json"), data);
-    measurements[slug] = {};
-
-    for (const [name, viewport] of Object.entries(VIEWPORTS)) {
-      await page.setViewportSize(viewport);
+    let data: any;
+    if (alreadyCaptured(pageDir)) {
+      console.log("  already captured, reusing");
+      data = JSON.parse(fs.readFileSync(path.join(pageDir, "structure.json"), "utf8"));
+    } else {
+      await page.setViewportSize(VIEWPORTS.desktop);
       await page.goto(url, { waitUntil: "domcontentloaded" });
       await settle(page);
-      // Keep the rendered asset variants and SVG backgrounds alongside each screenshot.
-      // Site adapters use these as evidence, never as editable layout fields.
-      measurements[slug][name] = await page.evaluate(`(() => ({
-        height: document.documentElement.scrollHeight,
-        rows: [...document.querySelectorAll('img[id^="element_"]')].map(img => ({
-          id: img.id,
-          src: img.currentSrc || img.src,
-          css: { backgroundImage: getComputedStyle(img).backgroundImage }
-        }))
-      }))()`);
-      await page.screenshot({
-        path: path.join(pageDir, `${name}.png`),
-        fullPage: true
-      });
+
+      data = await extract(page);
+      ensureDir(pageDir);
+
+      fs.writeFileSync(path.join(pageDir, "dom.html"), await page.content());
+      writeJson(path.join(pageDir, "structure.json"), data);
+      measurements[slug] = {};
+
+      for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+        await page.setViewportSize(viewport);
+        await page.goto(url, { waitUntil: "domcontentloaded" });
+        await settle(page);
+        // Keep the rendered asset variants and SVG backgrounds alongside each screenshot.
+        // Site adapters use these as evidence, never as editable layout fields.
+        measurements[slug][name] = await page.evaluate(`(() => ({
+          height: document.documentElement.scrollHeight,
+          rows: [...document.querySelectorAll('img[id^="element_"]')].map(img => ({
+            id: img.id,
+            src: img.currentSrc || img.src,
+            css: { backgroundImage: getComputedStyle(img).backgroundImage }
+          }))
+        }))()`);
+        await page.screenshot({
+          path: path.join(pageDir, `${name}.png`),
+          fullPage: true
+        });
+      }
+      writeJson(path.join(outRoot, "measurements.json"), measurements);
+
+
     }
-    writeJson(path.join(outRoot, "measurements.json"), measurements);
 
     siteManifest.push({
       url,
@@ -189,6 +205,8 @@ while (queue.length && seen.size < MAX_PAGES) {
       if (!link.href) continue;
       const cleaned = cleanUrl(link.href, url);
       if (!cleaned) continue;
+      // Linked files (images, documents) are assets to download, not pages to screenshot.
+      if (/\.(jpe?g|png|gif|webp|svg|avif|ico|pdf|zip|docx?|xlsx?|pptx?|mp4|mov|mp3)$/i.test(new URL(cleaned).pathname)) { allAssets.add(cleaned); continue; }
       if (sameOrigin(cleaned, startUrl) && !seen.has(cleaned)) queue.push(cleaned);
     }
   } catch (err) {

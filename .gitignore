@@ -11,3 +11,8 @@ targets/
 .pingfusi/
 
 recreation/ingestion/
+recreation/layout/*/native/
+recreation/layout/*/render/
+recreation/source-*
+recreation/layout/*/.islands/
+recreation/layout/*/importer*-native/

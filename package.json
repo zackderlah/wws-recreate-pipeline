@@ -19,7 +19,18 @@
     "review:prepare": "node scripts/prepare-review.mjs",
     "typecheck": "tsc --noEmit",
     "check:ingestion": "node scripts/check-wws-ingestion.mjs",
-    "screenshot:ingestion": "node scripts/capture-wws-ingestion.mjs"
+    "screenshot:ingestion": "node scripts/capture-wws-ingestion.mjs",
+    "layout:measure": "node scripts/measure-layout.mjs",
+    "layout:render": "node scripts/render-layout-manifest.mjs",
+    "layout:canvas": "node scripts/manifest-to-canvas.mjs",
+    "layout:native": "node scripts/render-canvas-native.mjs",
+    "layout:compare": "node scripts/compare-native-to-real.mjs",
+    "verify": "node scripts/verify-recreation.mjs",
+    "verify:all": "node scripts/verify-all.mjs",
+    "compare:source": "node scripts/compare-to-source.mjs",
+    "outline:live": "node scripts/outline-live.mjs",
+    "extract:blocks": "node scripts/extract-blocks-live.mjs",
+    "verify:importer": "node scripts/verify-importer.mjs"
   },
   "dependencies": {
     "chalk": "^5.4.1",

@@ -1,0 +1,7 @@
+{
+  "id": "integratedbc",
+  "sourceUrl": "https://www.integratedbc.com.au/",
+  "routes": ["/", "/services", "/about-us", "/contact"],
+  "collectionSlugs": [],
+  "blogPostSlugs": []
+}

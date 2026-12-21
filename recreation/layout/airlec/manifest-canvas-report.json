@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "source": "recreation/layout/airlec/layout-manifest.json",
+ "pages": 8,
+ "objects": 396,
+ "fontFaces": [
+  {
+   "family": "Montserrat",
+   "weight": "100 500",
+   "style": "normal",
+   "src": "/fonts/montserrat-latin-variable.woff2"
+  },
+  {
+   "family": "Montserrat",
+   "weight": "600 900",
+   "style": "normal",
+   "src": "/fonts/montserrat-bold.woff2"
+  },
+  {
+   "family": "Roboto",
+   "weight": "100 900",
+   "style": "normal",
+   "src": "/fonts/roboto-latin-variable.woff2"
+  }
+ ],
+ "unsupported": {
+  "per-run font size": [
+   "18px"
+  ],
+  "object straddles the header and content (moved into the content section)": [
+   "header>section>img#image"
+  ],
+  "form styling (WWS form object ignores source CSS)": [
+   "main>section>section:2>article:1>form>label:1>span:2>input:1#control,main>section>section:2>article:1>form>label:1>span:2>input:2#control,main>section>section:2>article:1>form>label:2>input#control,main>section>section:2>article:1>form>label:3>input#control,main>section>section:2>article:1>form>label:4>select#control,main>section>section:2>article:1>form>label:5>textarea#control",
+   "main>section>section:2>article:2>form>label:1>span:2>input:1#control,main>section>section:2>article:2>form>label:1>span:2>input:2#control,main>section>section:2>article:2>form>label:2>input#control,main>section>section:2>article:2>form>label:3>input#control,main>section>section:2>article:2>form>label:4>select#control,main>section>section:2>article:2>form>label:5>textarea#control"
+  ]
+ }
+}

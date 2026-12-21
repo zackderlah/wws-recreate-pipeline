@@ -37,3 +37,29 @@ A successful source build is never evidence that WWS can import it. Before calli
 6. Custom fonts, unsupported CSS and viewport/content-width differences must be resolved or documented as remaining failures. Do not claim pixel-perfect or import-ready while these findings are open.
 
 If the actual WWS checkout/checker is unavailable, status is **ingestion not verified**, even if the source build and file validation pass. Never import directly from the public source URL.
+
+
+## Canvas-safe layout contract
+
+The WWS converter is a static evaluator, not a browser. It maps normal-flow sections onto a native canvas with content columns of 1024, 640 and 390 px. Layout that depends on a browser's layering or viewport model does not survive import. Pingfusi and screenshot QA judge the *rendered* source; this contract decides how it is *built*. Match the source's look with these constructs, never by copying its mechanics.
+
+Forbidden for anything that must survive import:
+- `position: fixed` or `sticky`, negative `z-index`, and full-viewport layers (`100vh`, `vw` sizes). A background photo behind a card is **not** a fixed layer.
+- Fixed `height` or `min-height` in px to reproduce a source screenshot's page height. Let content set height. The one exception is an `<img>` hero or icon, which takes an explicit `height` with `object-fit: cover` (the converter ignores `aspect-ratio`, so images then render at natural size and the page grows).
+- Containers wider than 1024 px. Cap `max-width` at 1024 px and let the page background carry any wider look.
+- CSS `background-image` heroes, CSS grid, transforms, clipping/overflow scrolling, and elements that rely on `:hover`/JS state to be visible.
+- Hardcoded copy or `<picture>` art direction that depends on JS or unresolved expressions.
+
+Required constructs:
+- Layered hero ("card over photo"): a `<section>` holding a real `<img>` (`object-fit: cover`, fixed aspect), followed by the card as the next normal-flow `<section>` using a negative top margin only if the converter report shows it honoured. Otherwise accept a stacked hero and record the difference. Never recreate the layering with fixed or absolute positioning.
+- Transparent images: keep PNG/SVG/WebP alpha. Put no dark `background` on images or wrappers, and verify in the native preview that icons do not show black squares.
+- Embeds (video, maps, forms): render a poster/preview `<img>` plus a real link or the platform's supported block. The static preview blocks embeds, so never leave an empty box: the poster image must show.
+- Fonts: register each in `@font-face` under its plain family name (`'Open Sans'`, weight 400/700), not the capture's names (`'Open Sans 400 normal'`). Every used family needs a file in the repo and a generic fallback. Note the families to register in WWS in the report.
+- Responsive behaviour uses `max-width`, `%`, `flex` and `flex-wrap` plus at most the 1024/640/390 breakpoints. No separate desktop-only DOM.
+- Navigation: real `<nav>` with links in the markup, including children (`details/summary` or nested lists). Mobile menus are native WWS menus, so keep the link list complete.
+
+Judging an import: after `check:ingestion`, compare native vs source for full-page height (flag over ±10%), section order, image crops and icon transparency. Large height gaps usually mean fixed px heights. Missing hero imagery usually means a forbidden layer. Fix the **source structure** first. Change the converter only when a compliant construct is mishandled, and record that as a WWS Studio issue.
+
+Observed converter behaviour (importer bff733f): `aspect-ratio`, `position: absolute` visually-hidden patterns and `clip` are ignored, so a skip-to-content link renders permanently, and explicit `font-weight` set on a variable-font rule overrides bold (set 700 on bold runs). The offline preview does not load registered fonts; confirm fonts inside WWS.
+
+WWS device model: the editor canvas is exactly the content column wide (desktop 1024, tablet 640, mobile 390) and published pages stretch the column to the viewport as percentages. The verifier therefore measures tablet at 640px. Make the recreation's tablet layout correct at 640px: tablet-only rules in `@media (min-width:601px) and (max-width:820px)`, mobile `max-width:600px`, and reflow multi-column layouts (card rows, article + sidebar, side-by-side forms) at `max-width:820px`. Give buttons their own block (not an inline `<a>` with a background inside a `<p>`) so they keep their background.

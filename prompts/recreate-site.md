@@ -10,7 +10,7 @@ Do not ask me to manually provide screenshots or page content unless extraction 
 
 ## Process
 
-1. Read `AGENTS.md` and `.cursor/rules/wws-recreation.mdc`.
+1. Read `AGENTS.md`, `.cursor/rules/wws-recreation.mdc` and the canvas-safe layout contract in `.cursor/rules/wws-github-import.mdc`. Use captured CSS and measurements as visual evidence only; do not copy fixed heights, fixed/layered backgrounds or wide containers.
 2. Inspect:
    - `recreation/source/sitemap.json`
    - every `structure.json`
@@ -26,7 +26,8 @@ Do not ask me to manually provide screenshots or page content unless extraction 
    `recreation/generated/pages/<page>/<viewport>.png`
 10. Run `npm run compare`.
 11. Inspect `recreation/diff-report.json` and visual diff images.
-12. Fix meaningful discrepancies.
+11b. Run `check:ingestion` and compare the native WWS preview (full-page height, hero, icons, fonts, embeds) with the source.
+12. Fix meaningful discrepancies in the source structure.
 13. Repeat QA/fixes for up to 3 passes.
 14. Stop if further changes risk regressions or differences are trivial.
 15. Produce `RECREATION_REPORT.md` containing:

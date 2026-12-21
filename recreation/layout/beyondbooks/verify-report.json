@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "verifiedAt": "2026-10-12T07:07:04.693Z",
+ "site": "/home/johnny/Documents/web/beyondbooks-recreation-wws/dist",
+ "status": "pass",
+ "limits": {
+  "meanDiff": 0.05,
+  "pageDiff": 0.12,
+  "heightTolerancePx": 2
+ },
+ "pages": 7,
+ "devices": [
+  "desktop 1280",
+  "tablet 768",
+  "mobile 390"
+ ],
+ "checks": [
+  {
+   "id": "page-heights",
+   "ok": true,
+   "detail": "all 21 page/device renders match the real height"
+  },
+  {
+   "id": "mean-pixel-diff",
+   "ok": true,
+   "detail": "mean 1.4% (limit 5%)"
+  },
+  {
+   "id": "worst-page-diff",
+   "ok": true,
+   "detail": "no render over 12%"
+  },
+  {
+   "id": "links-preserved",
+   "ok": true,
+   "detail": "29 page links preserved as click actions"
+  },
+  {
+   "id": "images-load",
+   "ok": true,
+   "detail": "all visible images load"
+  },
+  {
+   "id": "no-horizontal-overflow",
+   "ok": true,
+   "detail": "no page overflows horizontally"
+  },
+  {
+   "id": "navigation",
+   "ok": true,
+   "detail": "all 5 nav items work (links, dropdown, hamburger)"
+  }
+ ],
+ "approximations": [
+  {
+   "kind": "position:fixed element",
+   "count": 1,
+   "examples": [
+    "a#box"
+   ]
+  },
+  {
+   "kind": "per-run font family",
+   "count": 1,
+   "examples": [
+    "\"Roboto 400 normal\""
+   ]
+  },
+  {
+   "kind": "ancestor overflow clip on image (WWS has no clip box)",
+   "count": 5,
+   "examples": [
+    "main>section>picture>img#image",
+    "main>section>section>div:5>article:1>div:2>picture>img#image",
+    "main>section>section>div:5>article:2>div:2>picture>img#image"
+   ]
+  },
+  {
+   "kind": "form styling (WWS form object ignores source CSS)",
+   "count": 1,
+   "examples": [
+    "main>section>section:1>form>input:1#control,main>section>section:1>form>input:2#control,main>section>section:1>form>input:3#control,main>section>section:1>form>select#control,main>section>section:1>form>textarea#control"
+   ]
+  },
+  {
+   "kind": "per-run font size",
+   "count": 1,
+   "examples": [
+    "18px"
+   ]
+  }
+ ],
+ "notVerified": [
+  "fonts: the preview applies the site's self-hosted fonts, so they must also be registered in WWS (licensed Typekit fonts are not self-hosted)",
+  "form submission",
+  "video playback (embedded in the live site only)",
+  "registered custom fonts (must be added in WWS)",
+  "hover/animation states",
+  "deployed WWS importer (this uses the local renderer)"
+ ]
+}

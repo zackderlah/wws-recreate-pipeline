@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "source": "recreation/layout/beyondbooks/layout-manifest.json",
+ "pages": 7,
+ "objects": 221,
+ "fontFaces": [
+  {
+   "family": "Roboto 400 normal",
+   "weight": "100 900",
+   "style": "normal",
+   "src": "/assets/0f7fcdc8ea-KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2"
+  },
+  {
+   "family": "Roboto 300 normal",
+   "weight": "100 900",
+   "style": "normal",
+   "src": "/assets/0f7fcdc8ea-KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2"
+  },
+  {
+   "family": "Open Sans 400 normal",
+   "weight": "100 900",
+   "style": "normal",
+   "src": "/assets/578eebb0b4-memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVI.woff2"
+  }
+ ],
+ "unsupported": {
+  "position:fixed element": [
+   "a#box"
+  ],
+  "per-run font family": [
+   "\"Roboto 400 normal\""
+  ],
+  "ancestor overflow clip on image (WWS has no clip box)": [
+   "main>section>picture>img#image",
+   "main>section>section>div:5>article:1>div:2>picture>img#image",
+   "main>section>section>div:5>article:2>div:2>picture>img#image",
+   "main>section>section>div:5>article:3>div:2>picture>img#image",
+   "main>section>div>picture>img#image"
+  ],
+  "form styling (WWS form object ignores source CSS)": [
+   "main>section>section:1>form>input:1#control,main>section>section:1>form>input:2#control,main>section>section:1>form>input:3#control,main>section>section:1>form>select#control,main>section>section:1>form>textarea#control"
+  ],
+  "per-run font size": [
+   "18px"
+  ]
+ }
+}
