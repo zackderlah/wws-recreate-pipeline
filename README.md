@@ -1,5 +1,7 @@
 # WWS Recreation Pipeline
 
+> **Working from another computer? Start with [LAPTOP_README.md](LAPTOP_README.md).**
+
 Reusable capture + QA tooling for migrating WebWave sites into WWS-native Astro sites.
 
 Each **client website** lives in its own repository. This repo holds only the pipeline.
