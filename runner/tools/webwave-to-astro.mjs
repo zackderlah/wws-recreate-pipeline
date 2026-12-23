@@ -168,6 +168,11 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
     const allMembers = members; members = members.filter(x => x !== bgPick?.x);
     const tops = {}; for (const bp of BPS) { const ys = members.map(x => byBp[bp.k].get(x.o.id)).filter(Boolean).map(o => o.r[1]); tops[bp.k] = ys.length ? Math.min(...ys) : null; }
     out.bands.push({ cls: bandCls, members: allMembers, tops, starts: {} });
+    // WWS's mobile snapshot crashes when text hidden at that width follows anything but text (it re-aligns "the last text").
+    // So: boxes, then other visible content, then visible text (left-aligned last, as WWS may re-align that one to left), then
+    // whatever hides at some width. Positions and stacking are all CSS, so order does not change the look. Captured pages only.
+    if (marked) { const left = x => !/center|right|justify/.test(byBp.d.get(x.o.id)?.blocks?.[0]?.st?.ta ?? '');
+      const rank = x => (BPS.some(bp => !byBp[bp.k].get(x.o.id)) ? 4 : x.type === 'box' ? 0 : x.type !== 'text' ? 1 : left(x) ? 3 : 2); members = [...members].sort((p, q) => rank(p) - rank(q)); }
     for (const { o, type } of members) {
       const oc = `o-${scopeKey}-${o.id}`; const item = { type, cls: `o ${oc}${type === 'button' ? ' btn' : ''}` };
       if (type === 'text' || type === 'button') {

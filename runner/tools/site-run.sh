@@ -17,7 +17,7 @@ SLUG=${1:?slug}; ORIGIN=${2:?origin}; PHASE=${3:-build}; shift $(( $# > 3 ? 3 : 
 ROUTES=""; HAMB=""; CDN=""
 for a in "$@"; do case $a in --routes=*) ROUTES=${a#*=};; --hamburger=*) HAMB=${a#*=};; --cdn=*) CDN=${a#*=};; esac; done
 R=$(cd "$(dirname "$0")/../.." && pwd); T=$R/runner/tools; WEB=$(dirname "$R")   # site repos are siblings of this checkout
-SITE=$WEB/$SLUG-recreation-wws; NAME=$SLUG-recreation-wws; OWNER=zackderlah; PROOF=$R/runner/state/proof/$SLUG-wws
+NAME=${REPO_NAME:-$SLUG-recreation-wws}; SITE=$WEB/$NAME; OWNER=zackderlah; PROOF=$R/runner/state/proof/$SLUG-wws
 QUEUE=$R/runner/state/site-queue.tsv; ORIGIN=${ORIGIN%/}
 mark() { mkdir -p "$(dirname "$QUEUE")"; touch "$QUEUE"; grep -v "^$SLUG	" "$QUEUE" > "$QUEUE.tmp" || true; printf '%s\t%s\t%s\t%s\n' "$SLUG" "$1" "$(date -Is)" "$2" >> "$QUEUE.tmp"; mv "$QUEUE.tmp" "$QUEUE"; echo "[$SLUG] $1 $2"; }
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"  # the WebWave hosts ignore UA-less curl

@@ -1,0 +1,11 @@
+{
+ "name": "wporg-news-runner-test",
+ "repoUrl": "https://github.com/zackderlah/wporg-news-runner-test-wws",
+ "menu": {
+  "desktop": false,
+  "tablet": false,
+  "mobile": false
+ },
+ "verticalMenus": [],
+ "hovers": []
+}
