@@ -47,6 +47,8 @@ build() {
     [ $PLATFORM = webwave ] && sleep 20 || sleep 2   # pause between pages: WebWave hosts block fast sequential loads
   done
   mark dumped "$ROUTES"
+  # what does this site use that WWS has no element for? (state/gaps/<slug>.json; wws-offline-build.mjs refuses to import while something is missing)
+  node "$T/wws-gaps.mjs" "$ORIGIN" "$SLUG" --pages=$(( ${#RS[@]} + 1 )) --tabs=$([ $PLATFORM = webwave ] && echo 1 || echo 4) || echo "[$SLUG] gap check: see above"
   # generate: scaffold writes src/ (+ package files), SCALE puts the desktop at 1/1.25 for WWS's scale-up
   SCALE=1.25 bash "$T/astro-template/scaffold.sh" "$SITE" "$ORIGIN" "$NAME"
   # source screenshots (also used to crop embedded-map posters), then regenerate so the posters use them

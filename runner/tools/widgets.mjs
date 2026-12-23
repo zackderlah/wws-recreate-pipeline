@@ -64,7 +64,7 @@ export function detectFeatures() {
   const BOOK = /calendly|acuityscheduling|squareup\.com\/appointments|setmore|simplybook|bookeo|opentable|quandoo|resdiary|sevenrooms|nowbookit|fresha|timely|cliniko|hotdoc|healthengine|mindbody|rezdy|fareharbor/i;
   const REV = /elfsight|trustindex|birdeye|podium|sociablekit|trustpilot|reviewsonmywebsite|widg\.io|embedsocial|commoninja/i;
   const CHAT = /tawk\.to|intercom|crisp\.chat|livechat|tidio|drift\.com|zendesk|hs-scripts|messenger|smartsupp|podium/i;
-  set('booking-widget', count(BOOK) || (BOOK.test(src) ? 1 : 0)); set('reviews-widget', count(REV) || (REV.test(src) ? 1 : 0)); set('chat-widget', CHAT.test(src) ? 1 : 0);
+  set('booking-widget', count(BOOK)); set('booking-script', !count(BOOK) && BOOK.test(src) ? 1 : 0); set('reviews-widget', count(REV)); set('reviews-script', !count(REV) && REV.test(src) ? 1 : 0); set('chat-widget', CHAT.test(src) ? 1 : 0);
   set('social-feed', count(/instagram\.com|facebook\.com\/(plugins|v)/i) + n('.sbi, #sb_instagram, .instagram-gallery, .sqs-block-instagram, [class*=instafeed]'));
   set('form-embed', count(/jotform|typeform|google\.com\/forms|forms\.gle|hsforms|wufoo|cognitoforms|tradehq|tradify|servicem8|gohighlevel|leadconnector|formstack|paperform/i));
   set('other-embed', frames.filter(u => /^https?:/.test(u) && !/youtube|youtu\.be|vimeo|wistia|maps|googletagmanager|doubleclick|recaptcha|jotform|typeform|google\.com\/forms|hsforms|tradehq|tradify|instagram|facebook|consent|about:blank/i.test(u) && !BOOK.test(u) && !REV.test(u) && !CHAT.test(u)).length);
@@ -90,7 +90,9 @@ export function detectFeatures() {
   set('icon', [...document.querySelectorAll('svg, i[class*=fa-], [class*=icon-]')].filter(seen).length);
   // fonts actually used for visible text, by characters
   const fonts = {}; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let t = tw.nextNode(), i = 0; t && i < 6000; t = tw.nextNode(), i++) { const s = t.textContent.trim(); if (!s || !t.parentElement || !seen(t.parentElement)) continue; const k = getComputedStyle(t.parentElement).fontFamily.split(',')[0].replace(/["']/g, '').trim(); fonts[k] = (fonts[k] || 0) + s.length; }
-  return { features: f, fonts, text: document.body.innerText.length, height: document.documentElement.scrollHeight, frames: frames.filter(u => /^https?:/.test(u)).map(u => { try { return new URL(u).host; } catch { return ''; } }) };
+  // drawn by something this file does not know: worth a look by hand
+  const unknown = [...new Set([...document.querySelectorAll('canvas, object, embed, *')].filter(e => (/^(CANVAS|OBJECT|EMBED)$/.test(e.tagName) || (e.shadowRoot && e.tagName.includes('-'))) && seen(e) && e.getBoundingClientRect().width > 100 && e.getBoundingClientRect().height > 60).map(e => e.tagName.toLowerCase()))];
+  return { features: f, fonts, unknown, text: document.body.innerText.length, height: document.documentElement.scrollHeight, frames: frames.filter(u => /^https?:/.test(u)).map(u => { try { return new URL(u).host; } catch { return ''; } }) };
 }
 
 // Where a site was built. Order matters: the more specific marks first.
@@ -116,12 +118,15 @@ export const SUPPORT = {
   'accordion': ['yes', 'converts', 2], 'tabs': ['yes', 'converts', 2], 'slider': ['yes', 'converts', 2], 'gallery': ['yes', 'flattens', 2], 'lightbox': ['yes', 'drops', 1],
   'form': ['partly', 'converts', 3, 'fixed look: stacked fields, own colours'], 'inline-form': ['partly', 'converts', 2, 'no one-line layout'], 'form-advanced-fields': ['no', 'drops', 3, 'no file, date or time fields'],
   'video-embed': ['yes', 'converts', 2], 'video-file': ['yes', 'flattens', 2], 'video-background': ['no', 'flattens', 2], 'map': ['yes', 'converts', 2], 'map-script': ['yes', 'drops', 2, 'drawn by the site\'s own script; retype the address'],
-  'booking-widget': ['no', 'flattens', 3, 'needs a general embed element'], 'reviews-widget': ['no', 'flattens', 2, 'needs a general embed element'], 'chat-widget': ['no', 'drops', 2, 'needs custom code'],
-  'social-feed': ['no', 'flattens', 1, 'needs a general embed element'], 'form-embed': ['partly', 'converts', 3, 'works through the Video element; a real embed element is missing'], 'other-embed': ['partly', 'converts', 2, 'as form-embed'],
+  'booking-widget': ['yes', 'converts', 3], 'booking-script': ['no', 'drops', 3, 'loaded by a script; use the service\'s iframe link in an Embed'], 'reviews-widget': ['yes', 'converts', 2], 'reviews-script': ['no', 'flattens', 2, 'loaded by a script; use the service\'s iframe link in an Embed'], 'chat-widget': ['no', 'drops', 2, 'needs custom code'],
+  'social-feed': ['partly', 'converts', 1, 'iframe feeds only'], 'form-embed': ['yes', 'converts', 3], 'other-embed': ['yes', 'converts', 2],
   'store': ['no', 'drops', 3], 'blog-feed': ['yes', 'flattens', 2, 'posts become plain pages'], 'site-search': ['no', 'drops', 1], 'login-area': ['no', 'drops', 3],
   'popup': ['yes', 'drops', 1], 'dropdown-menu': ['yes', 'converts', 3], 'mega-menu': ['no', 'flattens', 2], 'counter': ['no', 'flattens', 1], 'progress-bar': ['no', 'flattens', 1], 'countdown': ['no', 'flattens', 1],
   'testimonials': ['yes', 'converts', 2], 'pricing-table': ['yes', 'converts', 2], 'data-table': ['no', 'flattens', 2], 'before-after': ['no', 'flattens', 1], 'marquee': ['no', 'flattens', 1], 'audio': ['no', 'drops', 1], 'lottie': ['no', 'drops', 1],
   'scroll-animation': ['yes', 'drops', 1], 'parallax': ['no', 'flattens', 1], 'sticky-header': ['no', 'flattens', 1], 'language-switcher': ['no', 'drops', 2], 'gradient-or-shape-divider': ['yes', 'flattens', 1],
   'linked-image': ['partly', 'converts', 3, 'published images cannot be links; the runner lays a link over them', 0.15], 'icon': ['yes', 'converts', 1], 'custom-font': ['no', 'flattens', 2, '16 fonts, no way to add one'],
 };
+// The WWS element a feature needs. wws-gaps.mjs looks for it in the ww-studio checkout's own element list, so this table cannot claim more than WWS has.
+export const ELEMENT = { 'accordion': 'tabs', 'tabs': 'tabs', 'slider': 'slider', 'gallery': 'gallery', 'form': 'form', 'inline-form': 'form', 'video-embed': 'video', 'video-file': 'video', 'map': 'map', 'blog-feed': 'blog-feed', 'popup': 'popup',
+  'booking-widget': 'embed', 'reviews-widget': 'embed', 'social-feed': 'embed', 'form-embed': 'embed', 'other-embed': 'embed' };
 export const WWS_FONTS = ['System UI', 'Georgia', 'Inter', 'Roboto', 'Open Sans', 'Montserrat', 'Poppins', 'Lato', 'Playfair Display', 'Merriweather', 'Nunito', 'Raleway', 'Work Sans', 'Lora', 'Oswald', 'DM Sans'];

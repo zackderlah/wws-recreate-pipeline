@@ -16,6 +16,7 @@ npm run runner:qa -- --site=<dist> --source=<recreation/source dir> --pipeline=<
 ```bash
 node tools/site-audit.mjs https://client.com.au                       # 1. can it move, and what would be lost?
 tools/site-run.sh <slug> <origin> build                               # 2. capture, build, public repo (creates it), cfg/<slug>.json
+node tools/wws-gaps.mjs <origin> <slug>                               #    (run by step 2) what WWS has no element for: build that first
 node tools/wws-offline-build.mjs <site repo> <slug>                   # 3. WWS's own import, offline; --again after changing transform.js
 WWS_DIR=<ww-studio> node tools/wws-check.mjs <site repo> <slug> <origin>   # 4. proof images, checks and a score out of 100
 ```
@@ -28,10 +29,12 @@ draft's pages and never publishes.
 |---|---|
 | `widgets.mjs` | finds accordions, tabs, sliders and what else a page uses; `SUPPORT` says what WWS and the runner do with each |
 | `site-dump.mjs` | captures any site except WebWave (`webwave-dump.mjs`), widgets included |
+| `wws-gaps.mjs` | compares what the site uses with the elements in WWS's own code; blocks the import until missing ones are built: [docs/ADD-WWS-ELEMENT.md](docs/ADD-WWS-ELEMENT.md) |
 | `transform.js` | everything done to imported pages: real widgets, drop-down menus, form hints and room, links on pictures, layering |
 | `site-audit.mjs` | one site: a report; `--list=sites.txt --out=dir`: `SURVEY.md`, features ranked for WWS |
 
 WWS behaviour the runner works around (worth fixing in WWS):
+- A published Video ignores clicks: its iframe is drawn as on the edit canvas (`pointer-events: none`). Embed is fixed; Video is not.
 - Published images cannot be links (only Buttons can): a clear Button is laid over them.
 - Boxes that stretch with the window are drawn above the column's text and block clicks.
 - The import can measure a page before its styles are in, and keep the wrong layout without a warning; and it has 90 s for a whole site.

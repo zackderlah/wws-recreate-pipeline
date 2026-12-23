@@ -33,7 +33,9 @@ window.__wwsTransform = (pages, CFG, H) => {
     if (o.type !== 'image') return [o]; const name = (String(o.imageSrc || '').split('?')[0].split('/').pop() || '').replace(/\.\w+$/, ''); const w = NAT.widgets[name]; if (!w) return [o];
     const box = Object.fromEntries(DEVS.map(d => [d, boxOf(o, d)])); const z = o.zIndex ?? 1, id = o.id + '-n'; nativeCount++;
     if (w.kind === 'map') return [make(id, 'map', z, box, { embedUrl: w.src })];
-    if (w.kind === 'video' || w.kind === 'embed') return [make(id, 'video', z, box, { videoSourceType: 'embed', videoEmbedUrl: w.src, borderRadius: 0 })];
+    if (w.kind === 'video') return [make(id, 'video', z, box, { videoSourceType: 'embed', videoEmbedUrl: w.src, borderRadius: 0 })];
+    if (w.kind === 'embed') return [make(id, 'embed', z, box, { embedSrc: w.src, label: `${new URL(w.src).hostname.replace(/^www\./, '')} embed`, borderRadius: 0, paddingEnabled: false })];
+    if (!['accordion', 'tabs', 'slider'].includes(w.kind)) throw new Error(`no WWS element for a "${w.kind}" widget: build one (docs/ADD-WWS-ELEMENT.md), never put it in another element`);
     const ref = w.per.d ?? w.per.t ?? w.per.m; const count = ref.parts.length; box.desktop.width = Math.min(box.desktop.width, 1024 - Math.max(0, box.desktop.x)); box.desktop.x = Math.max(0, box.desktop.x);
     if (w.kind === 'slider') { for (const d of DEVS) { const g = w.per[K[d].bp] ?? ref; const n = Math.min(6, g.perView || 1); const ih = Math.min(2000, Math.max(40, Math.round(Math.max(...g.parts.map(q => q.h)) * K[d].y)));
         Object.assign(box[d], { sliderLayout: n > 1 ? 'several' : 'one', sliderPerView: Math.max(2, n), sliderGap: Math.min(120, Math.round((g.gap || 0) * K[d].x)), sliderItemHeight: ih, sliderItemHeightMode: 'fixed', height: ih + (ref.dots ? 34 : 0) }); }

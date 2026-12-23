@@ -2,11 +2,14 @@
 // Run WWS's own import on a local site repo, without signing in and without touching the database, and save the pages it makes:
 //   runner/state/wws-drafts/<slug>.json   what the exporter (and wws-proof.sh) reads
 //   runner/tools/cfg/<slug>.pages.json    what wws-apply-pages.js puts into the signed-in site
-// usage: node wws-offline-build.mjs <site repo> <slug> [--wws=http://localhost:5200] [--jobs=4] [--again]
+// usage: node wws-offline-build.mjs <site repo> <slug> [--wws=http://localhost:5200] [--jobs=4] [--again] [--allow-gaps]
+// Stops when wws-gaps.mjs found something that would stop working in WWS and nobody has built it yet.
 // Uses the dev server only for its code. Each page gets its own time, so WWS's 90 s limit for a whole site does not apply.
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import http from 'node:http';
 const { chromium } = createRequire(new URL('../../../wws-recreation-pipeline/package.json', import.meta.url))('playwright');
 const T = path.dirname(fileURLToPath(import.meta.url)); const [site0, slug, ...rest] = process.argv.slice(2); const site = path.resolve(site0); const opt = Object.fromEntries(rest.map(x => x.replace(/^--/, '').split('=')));
+{ const g = path.join(T, '../state/gaps', `${slug}.json`); if (!fs.existsSync(g)) console.error(`no gap check for ${slug}: run wws-gaps.mjs`); else { const r = JSON.parse(fs.readFileSync(g, 'utf8')); const now = r.build.length ? execFileSync('node', [path.join(T, 'wws-gaps.mjs'), r.site, slug, '--recheck', '--json']).toString() : '{"build":[]}'; const open = JSON.parse(now).build;
+  if (open.length && !('allow-gaps' in opt)) { console.error(`WWS is missing: ${open.map(x => x.feature).join(', ')}. Build it first (runner/docs/ADD-WWS-ELEMENT.md), or pass --allow-gaps if the user decided to go without.`); process.exit(3); } } }
 const WWS = opt.wws ?? 'http://localhost:5200', JOBS = +(opt.jobs ?? 3);
 const cfg = JSON.parse(fs.readFileSync(path.join(T, 'cfg', `${slug}.json`), 'utf8')); const [owner, repo] = cfg.repoUrl.replace('https://github.com/', '').split('/');
 const files = execFileSync('git', ['-C', site, 'ls-files', '--cached', '--others', '--exclude-standard']).toString().trim().split('\n');

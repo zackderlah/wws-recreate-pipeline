@@ -1,6 +1,6 @@
 // usage: node site-check.mjs <site repo> <WWS export dir> <out dir>
 // Checks the WWS export (what Publish builds) against the original's dump, beyond pixels:
-//   interaction  every link/button: box centre and text centre land on the same link, with the pointer cursor
+//   interaction  every embed takes clicks; every link/button: box centre and text centre land on the same link, with the pointer cursor
 //   links        every link on the original exists in WWS (same target, internal pages exist in the export)
 //   content      every text block on the original is present in WWS at the same width
 //   hover        every recorded hover state: WWS shows the original's hover fill and text colour
@@ -37,6 +37,9 @@ for (const slug of slugs) {
         for (const [k, x, y] of pts) { if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) continue; const t = document.elementFromPoint(x, y); const ta = t && t.closest('a'); const cur = t && getComputedStyle(t).cursor;
           if (!ta || ta.getAttribute('href') !== a.getAttribute('href')) bad.push({ kind: k, issue: 'not clickable', text: (a.textContent || '').trim().slice(0, 40), href: a.getAttribute('href'), hit: t ? t.tagName : null });
           else if (!['pointer', 'zoom-in'].includes(cur)) bad.push({ kind: k, issue: 'no pointer cursor', text: (a.textContent || '').trim().slice(0, 40), href: a.getAttribute('href') }); } }
+      // an embed or video must take the visitor's clicks, not just show (maps are pictures in WWS on purpose)
+      for (const e of document.querySelectorAll('iframe')) { if (/google\.[a-z.]+\/maps|maps\.google/i.test(e.src)) continue; const r0 = e.getBoundingClientRect(); if (r0.width < 2 || r0.height < 2) continue; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const t = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2)));
+        if (t !== e) bad.push({ kind: 'embed', issue: 'embed ignores clicks', text: e.title, href: e.src.slice(0, 80), hit: t ? t.tagName : null }); }
       return { bad, links: [...links], text: document.body.innerText };
     });
     // interaction
