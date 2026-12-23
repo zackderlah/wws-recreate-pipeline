@@ -18,7 +18,7 @@ const normHref = h => { if (!h) return ''; h = h.trim(); if (/^tel:/i.test(h)) r
   try { const u = new URL(h, 'http://self'); if (u.host !== 'self' && !/^https?:/.test(u.protocol)) return h; const p = u.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1'); return (u.host === 'self' ? '' : u.host) + p; } catch { return h; } };
 const rgb = s => { const m = (s || '').match(/[\d.]+/g); if (!m) return null; const [r, g, b, a = 1] = m.map(Number); return a < 0.05 ? null : [r, g, b]; };
 const near = (a, b) => (!a && !b) || (a && b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 30);
-const textOf = o => (o.blocks || []).map(b => (b.runs || []).map(r => r.t).join('')).join(' ');
+const textOf = o => (o.blocks || []).map(b => (b.runs || []).map(r => (r.br ? ' ' : r.t)).join('')).join(' ');
 
 const b = await chromium.launch(); const results = []; const fail = [];
 for (const slug of slugs) {

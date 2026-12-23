@@ -1,0 +1,11 @@
+{
+ "name": "airlec-runner",
+ "repoUrl": "https://github.com/zackderlah/airlec-runner-recreation-wws",
+ "menu": {
+  "desktop": false,
+  "tablet": true,
+  "mobile": true
+ },
+ "verticalMenus": [],
+ "hovers": []
+}

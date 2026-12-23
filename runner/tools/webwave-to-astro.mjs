@@ -81,12 +81,14 @@ const fontStack = ff => { const f = faceOf(ff); if (f.weight) { if (!usedFaces.h
 // ---------- shared header/footer detection ----------
 const leaves = (d, w) => d[w].objects;
 const sig = (o, d, w) => `${o.r[0]},${o.r[2]},${o.r[3]}`;
-const ids0 = new Set(leaves(dumps[slugs[0]], 1440).map(o => o.id));
+const ids0 = new Set(leaves(dumps.home ?? dumps[slugs[0]], 1440).map(o => o.id));
 const sharedIds = [...ids0].filter(id => slugs.every(s => leaves(dumps[s], 1440).some(o => o.id === id && sig(o) === sig(leaves(dumps[slugs[0]], 1440).find(x => x.id === id)))));
 const home = dumps.home ?? dumps[slugs[0]];
 const isTop = (o, d) => o.r[1] < 0.5 * Math.min(...slugs.map(s => dumps[s][1440].pageH)) ;
-const headerIds = new Set(sharedIds.filter(id => isTop(home[1440].objects.find(o => o.id === id))));
-const footerIds = new Set(sharedIds.filter(id => !headerIds.has(id)));
+// Weebly dumps mark their header and footer in the id (h-/f-), which also works for a one-page site; WebWave pages are compared instead.
+const marked = slugs.every(s => dumps[s].platform === 'dom');
+const headerIds = new Set(marked ? [...ids0].filter(id => id.startsWith('h-')) : sharedIds.filter(id => isTop(home[1440].objects.find(o => o.id === id))));
+const footerIds = new Set(marked ? [...ids0].filter(id => id.startsWith('f-')) : sharedIds.filter(id => !headerIds.has(id)));
 
 // ---------- geometry ----------
 const css = [];
@@ -156,7 +158,7 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
     // WWS keeps the page background transparent (an opaque page/section background hides the negative-z full-width backdrops), and its
     // editor shows a dark stage through that. Bands WITHOUT such a backdrop get the page colour as their own (native section) background;
     // bands with one keep it transparent (a page-coloured object there made the editor paint over the section's content).
-    if (bandMode !== 'single' && !bgPick) { const pageBg = home[1440].bodyBg && home[1440].bodyBg !== 'rgba(0, 0, 0, 0)' ? home[1440].bodyBg : '#ffffff';
+    if (bandMode !== 'single' && !bgPick) { const own = dumps[slug][1440].bodyBg; const pageBg = own && own !== 'rgba(0, 0, 0, 0)' ? own : '#ffffff';
       const hasBackdrop = members.some(x => BPS.some(bp => { const ob = byBp[bp.k].get(x.o.id); if (!ob || !(ob.r[2] >= bp.w - 2 && ob.r[0] <= 1)) return false;
         const filled = (ob.bg && !/rgba\([^)]*,\s*0\)$/.test(ob.bg)) || ob.bgGrad || ob.bgImage; // a full-width filled object is the band's own backdrop: its colour must not be overridden
         return filled || (['box', 'image', 'bgimage'].includes(x.type) && overlapsOthers(x.o.id, ob, bp)); }));
@@ -179,7 +181,7 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
       if (type === 'svg') { item.src = svgAsset(o.svg); item.alt = ''; if (o.links?.length) item.href = o.links[0].replace(ORIGIN, '') || '/'; }
       if (type === 'menu') { item.items = o.menu.items.filter(i => i.level === 0).map(i => ({ label: i.label, href: i.href.replace(ORIGIN, '') || '/' })); const icon = [...BPS].map(bp => byBp[bp.k].get(o.id)?.menu?.icon).find(Boolean); item.icon = icon ? assetFor(slug, icon) : hamburger(); }
       if (type === 'form') { item.fields = o.form.fields.map((f, i) => ({ lcls: `fl-${i}`, fcls: `ff-${i}`, tag: f.tag === 'textarea' || f.tag === 'select' ? f.tag : 'input', type: f.type === 'text' && /mail/i.test(f.label || '') ? 'email' : f.type === 'text' && /phone/i.test(f.label || '') ? 'tel' : f.type, label: f.label || '', name: (f.label || f.type).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), required: f.req, options: f.options })); item.submit = o.form.submit; }
-      if (type === 'embed') { item.src = posterFor(slug, o); item.alt = 'Map'; item.href = o.iframe.src.includes('google.com/maps') ? o.iframe.src.replace('/embed?', '?').replace('output=embed', '') : o.iframe.src; }
+      if (type === 'embed') { item.src = posterFor(slug, o); item.alt = o.iframe.src.includes('google.com/maps') ? 'Map' : 'Embedded content'; item.href = o.iframe.src.includes('google.com/maps') ? o.iframe.src.replace('/embed?', '?').replace('output=embed', '') : o.iframe.src; }
       objs.push(item);
       const icon = (type === 'text' || type === 'button') && BPS.map(bp => byBp[bp.k].get(o.id)).find(x => x?.bgImage?.url);
       if (icon) { const ic = `o-${scopeKey}-${o.id}-icon`; objs.push({ type: 'bgimage', cls: `o ${ic}`, src: assetFor(slug, icon.bgImage.url), alt: '' });
@@ -264,7 +266,8 @@ function menuCss(sel, bp, o) {
     rule(`${sel} .menu-links`, bp, { display: 'flex', 'flex-direction': 'column', height: '100%', 'align-items': 'flex-start', 'justify-content': 'flex-start', gap: `${vgap}px` });
     rule(`${sel} .menu-links a`, bp, { ...tcss(st), 'margin-top': '0', 'margin-bottom': '0', 'text-decoration': 'none', padding: `0 0 0 ${lpad}px`, 'white-space': 'nowrap', 'background-color': vis[0].bg !== 'rgba(0, 0, 0, 0)' ? vis[0].bg : undefined });
     if (odd) rule(`${sel} .menu-links a[aria-current=page]`, bp, { color: odd.st.c }); return; }
-  const gap = vis.length > 1 ? vis[1].box[0] - (vis[0].box[0] + vis[0].box[2]) : 0; const padX = Math.max(0, Math.round((vis[0].box[2] - (vis[0].tbox?.[2] ?? vis[0].box[2])) / 2));
+  // captured pages: space the items by their glyphs (link boxes often touch and carry the spacing as padding)
+  const gb = i => (marked ? i.tbox : i.box); const gap = vis.length > 1 ? gb(vis[1])[0] - (gb(vis[0])[0] + gb(vis[0])[2]) : 0; const padX = marked ? 0 : Math.max(0, Math.round((vis[0].box[2] - (vis[0].tbox?.[2] ?? vis[0].box[2])) / 2));
   const just = Math.abs((vis.at(-1).box[0] + vis.at(-1).box[2]) - (o.r[0] + o.r[2])) < 4 ? 'flex-end' : Math.abs(vis[0].box[0] - o.r[0]) < 4 ? 'flex-start' : 'center';
   rule(`${sel} .menu-links`, bp, { display: 'flex', height: '100%', 'align-items': 'center', 'justify-content': just, gap: `${Math.max(0, gap)}px` });
   rule(`${sel} .menu-links a`, bp, { ...tcss(st), 'margin-top': '0', 'margin-bottom': '0', 'text-decoration': 'none', padding: `0 ${padX}px`, 'white-space': 'nowrap', 'background-color': vis[0].bg !== 'rgba(0, 0, 0, 0)' ? vis[0].bg : undefined });
@@ -304,7 +307,8 @@ for (const slug of slugs) {
   const ftr = scopeH(footer, slug);
   const frame = { hdr: Object.fromEntries(BPS.map(bp => [bp.k, hdrRange[bp.k][1]])), foot: Object.fromEntries(BPS.map(bp => [bp.k, ftr[bp.k][0] || d[bp.w].pageH])) };
   const key = slug.replace(/[^a-z0-9]/gi, '');
-  const page = buildScope(key, slug, o => !headerIds.has(o.id) && !footerIds.has(o.id), 'bands', frame);
+  if (d[1440].bodyBg !== home[1440].bodyBg) for (const bp of BPS) rule(`body.page-${key}`, bp, { 'background-color': d[1440].bodyBg === 'rgba(0, 0, 0, 0)' ? '#fff' : d[1440].bodyBg });
+  const page = buildScope(key, slug, o => !headerIds.has(o.id) && !footerIds.has(o.id) && !(marked && /^[hf]-/.test(o.id)), 'bands', frame);
   for (const bp of BPS) rule(`.site-footer.f-${key}`, bp, { height: `${d[bp.w].pageH - frame.foot[bp.k]}px` });
   content.pageContent[route(slug)] = { key, bodyClass: `page-${key}`, footerClass: `site-footer f-${key}`, seo: { title: d[1440].title, description: d[1440].description, canonical: ORIGIN + route(slug) }, sections: page.bands.map(b => ({ cls: `band ${b.cls}`, objects: b.objects })) };
 }
