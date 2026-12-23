@@ -11,11 +11,31 @@ npm run runner:qa -- --site=<dist> --source=<recreation/source dir> --pipeline=<
 - Sheet is read through a read-only snapshot (`fixtures/sheet-snapshot.json`); the runner holds no Sheets or GitHub credentials.
 - Providers are disabled unless they can prove the policy; see `config/policy.json` attestations.
 
-## Site platforms (`tools/site-run.sh`)
+## Migrating a site (WordPress, Wix, Weebly, Squarespace, Duda, hand-built, WebWave)
 
-`site-run.sh` detects the platform. WebWave uses `webwave-dump.mjs`; every other site (Weebly, WordPress, hand-built) uses
-`site-dump.mjs`, with page discovery in `discover-routes.mjs`. After the WWS import, if it reports pages it could not rebuild
-(its 90 s budget), run `wws-rebuild-missed.js` from the Websites list with `window.SLUG` set.
+```bash
+node tools/site-audit.mjs https://client.com.au                       # 1. can it move, and what would be lost?
+tools/site-run.sh <slug> <origin> build                               # 2. capture, build, public repo (creates it), cfg/<slug>.json
+node tools/wws-offline-build.mjs <site repo> <slug>                   # 3. WWS's own import, offline; --again after changing transform.js
+WWS_DIR=<ww-studio> node tools/wws-check.mjs <site repo> <slug> <origin>   # 4. proof images, checks and a score out of 100
+```
 
-Not captured by `site-dump.mjs`: accordion/tab/slider hidden content, hover states, dropdown sub-menus, working forms inside
-third-party embeds (kept as pictures), pages behind a login.
+5. First time only: WWS, Migrate Website -> Import from GitHub, with the repo URL. Then, on the Websites list (never with the editor open):
+`window.SLUG='<slug>'; (0,eval)(await (await fetch('http://127.0.0.1:5302/wws-apply-pages.js')).text())` (needs `serve-tools.py`). It replaces the
+draft's pages and never publishes.
+
+| File | What it does |
+|---|---|
+| `widgets.mjs` | finds accordions, tabs, sliders and what else a page uses; `SUPPORT` says what WWS and the runner do with each |
+| `site-dump.mjs` | captures any site except WebWave (`webwave-dump.mjs`), widgets included |
+| `transform.js` | everything done to imported pages: real widgets, drop-down menus, form hints and room, links on pictures, layering |
+| `site-audit.mjs` | one site: a report; `--list=sites.txt --out=dir`: `SURVEY.md`, features ranked for WWS |
+
+WWS behaviour the runner works around (worth fixing in WWS):
+- Published images cannot be links (only Buttons can): a clear Button is laid over them.
+- Boxes that stretch with the window are drawn above the column's text and block clicks.
+- The import can measure a page before its styles are in, and keep the wrong layout without a warning; and it has 90 s for a whole site.
+- The phone snapshot crashes when hidden text follows anything but text.
+- An empty attribute before `style` (`target=`) makes the importer drop the style.
+
+Not captured: hover effects, sticky headers, scroll animations, script-drawn maps, pages behind a login.

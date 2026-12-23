@@ -1,6 +1,8042 @@
 {
  "name": "airlec-runner",
  "repoUrl": "https://github.com/zackderlah/airlec-runner-recreation-wws",
+ "native": {
+  "widgets": {
+   "map-contact-c-0-0-1-0-0-0-0-0-0-4-0-1-0-0-0-4-0-0": {
+    "kind": "embed",
+    "src": "https://tradehq.com/airlecaustralia/Enquire"
+   },
+   "map-home-c-0-0-1-0-2-0-0-0-0-0-0-1": {
+    "kind": "embed",
+    "src": "https://form.jotform.com/200089139297057?parentURL=https%3A%2F%2Fwww.airlecaustralia.com.au%2F&jsForm=true"
+   },
+   "map-home-c-0-0-1-0-2-0-0-0-0-2-0-0-0-0-0-1-0-0-1-0-0-0-2-0-0": {
+    "kind": "embed",
+    "src": "https://tradehq.com/airlecaustralia/Enquire"
+   },
+   "map-off-grid-solar-systems-c-0-2-0-0-0-0-0-0-4-0-1": {
+    "kind": "embed",
+    "src": "https://form.jotform.com/200089139297057?parentURL=https%3A%2F%2Fwww.airlecaustralia.com.au%2Foff-grid-solar-systems.html&jsForm=true"
+   },
+   "map-on-grid-solar-systems-c-0-2-0-0-0-0-0-0-8-0-1": {
+    "kind": "embed",
+    "src": "https://form.jotform.com/200089139297057?parentURL=https%3A%2F%2Fwww.airlecaustralia.com.au%2Fon-grid-solar-systems.html&jsForm=true"
+   },
+   "native-solarpowerproducts-c-0-2-0-0-0-0-0-0-2-0-1-0": {
+    "kind": "accordion",
+    "per": {
+     "d": {
+      "kind": "accordion",
+      "open": -1,
+      "headH": 45,
+      "style": {
+       "ff": "Montserrat",
+       "fs": 14,
+       "lh": 24,
+       "fw": "700",
+       "fst": "normal",
+       "c": "rgb(42, 42, 42)",
+       "ta": "left",
+       "td": "none",
+       "tt": "none",
+       "ls": "0.28px",
+       "mt": 0,
+       "mb": 0,
+       "pl": 0,
+       "ml": 0,
+       "lst": "disc",
+       "pt": 0,
+       "pb": 0,
+       "bt": null,
+       "bb": null,
+       "headBg": "rgb(224, 224, 224)"
+      },
+      "plus": true,
+      "r": [
+       77,
+       528,
+       1286,
+       224
+      ],
+      "parts": [
+       {
+        "label": "Inverters",
+        "w": 1286,
+        "h": 820,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           107,
+           20,
+           222,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/54fd93-solar-edge-inverter.jpg",
+          "alt": "solar-edge-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           266,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           290,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solaredge",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-inverter/single-phase#/",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           556,
+           20,
+           174,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/3fe421-fronius-primo-inverter-400px.png",
+          "alt": "fronius-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           445,
+           266,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           445,
+           290,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius",
+              "c": "rgb(36, 103, 141)",
+              "href": "http://www.fronius.com/en-au/australia/photovoltaics/products/all-products/inverters/fronius-primo/fronius-primo-3-0-1",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           985,
+           20,
+           166,
+           221
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/83d99f-sungrow-hybrid-solar-inverter-sh5k-400px.jpg",
+          "alt": "sungrow-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           871,
+           265,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Sungrow Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           871,
+           289,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Sungrow ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sungrowpower.com.au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           449,
+           395,
+           255
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/d2c377-sma-inverters-screenshot_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           728,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "SMA Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           752,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "SMA",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sma-australia.com.au/products/overview.html",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           485,
+           449,
+           315,
+           254
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/9d39b5-enphase-micro-inverter-screenshot.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-1",
+          "r": [
+           445,
+           727,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Enphase Micro Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-2",
+          "r": [
+           445,
+           751,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Enphase ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://enphase.com/en-au/products-and-services/microinverters",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           966,
+           449,
+           204,
+           255
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1535b3-sppro-series2i-familylogo.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-1",
+          "r": [
+           871,
+           728,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Selectronic Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-2",
+          "r": [
+           871,
+           752,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Selectronic ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.selectronic.com.au/sppro/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Solar Panels",
+        "w": 1286,
+        "h": 449,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           151,
+           10,
+           133,
+           200
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/973dda-winaico-module-front-wsp-320mx-04-07.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           224,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Winaico",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           248,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Winaico solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Winaico",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.winaico.com/en/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-3-0-0-0",
+          "r": [
+           163,
+           316,
+           109,
+           49
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/8d7faa-logo-winaico-en.gif",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           553,
+           20,
+           180,
+           180
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/98f74a-screenshot-www-jasolar-com-2020-04-06-10-51-52.jpg",
+          "alt": "phon-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           445,
+           224,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "JA Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           445,
+           248,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on JA Solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "JA Solar",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.jasolar.com/html/en/en_hcm/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           924,
+           20,
+           289,
+           169
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/0f8a3e-jinko-solar-panels.png",
+          "alt": "jinko-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           871,
+           223,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Jinko Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           871,
+           247,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Jinko Solar Panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Jinko ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://jinkosolar.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Monitoring Kits",
+        "w": 1286,
+        "h": 334,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           80,
+           20,
+           275,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/cff708-solaredge-monitoring.jpg",
+          "alt": "solaredge-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           242,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           266,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Edge ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-monitoring#/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           521,
+           20,
+           244,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/bebd68-solar-analytics-monitoring.png",
+          "alt": "solar-analytics-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           445,
+           242,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Analytics PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           445,
+           266,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Analytics ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaranalytics.com/au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Battery Systems",
+        "w": 1286,
+        "h": 968,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           145,
+           20,
+           145,
+           229
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/a3605a-lg-battery-400x600.jpg",
+          "alt": "LG-Solar-battery",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           273,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "LG Chem Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           297,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "LG ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.lgenergy.com.au/products/battery",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-1-0-0-0",
+          "r": [
+           445,
+           70,
+           395,
+           169
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/aba935-byd-solar-battery-600px.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           445,
+           273,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "BYD Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-3",
+          "r": [
+           445,
+           297,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "BYD ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.byd.com/en/NewEnergy.html",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-1-0-0-0",
+          "r": [
+           871,
+           93,
+           395,
+           136
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1d19de-powerplus-life-premium-4833p-battery-768x265_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           871,
+           273,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "PowerPlus Energy Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-3",
+          "r": [
+           871,
+           297,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "PowerPlus Energy",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.powerplus-energy.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           456,
+           395,
+           395
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/deac61-sb-fr-solar-battery.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           876,
+           395,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           900,
+           395,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.fronius.com/en-au/australia/photovoltaics/expertise/storage-solutions",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "l": {
+      "kind": "accordion",
+      "open": -1,
+      "headH": 45,
+      "style": {
+       "ff": "Montserrat",
+       "fs": 14,
+       "lh": 24,
+       "fw": "700",
+       "fst": "normal",
+       "c": "rgb(42, 42, 42)",
+       "ta": "left",
+       "td": "none",
+       "tt": "none",
+       "ls": "0.28px",
+       "mt": 0,
+       "mb": 0,
+       "pl": 0,
+       "ml": 0,
+       "lst": "disc",
+       "pt": 0,
+       "pb": 0,
+       "bt": null,
+       "bb": null,
+       "headBg": "rgb(224, 224, 224)"
+      },
+      "plus": true,
+      "r": [
+       20,
+       482,
+       984,
+       224
+      ],
+      "parts": [
+       {
+        "label": "Inverters",
+        "w": 984,
+        "h": 820,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           56,
+           20,
+           222,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/54fd93-solar-edge-inverter.jpg",
+          "alt": "solar-edge-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           266,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           290,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solaredge",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-inverter/single-phase#/",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           405,
+           20,
+           174,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/3fe421-fronius-primo-inverter-400px.png",
+          "alt": "fronius-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           345,
+           266,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           345,
+           290,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius",
+              "c": "rgb(36, 103, 141)",
+              "href": "http://www.fronius.com/en-au/australia/photovoltaics/products/all-products/inverters/fronius-primo/fronius-primo-3-0-1",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           734,
+           20,
+           166,
+           221
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/83d99f-sungrow-hybrid-solar-inverter-sh5k-400px.jpg",
+          "alt": "sungrow-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           669,
+           265,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Sungrow Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           669,
+           289,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Sungrow ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sungrowpower.com.au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           449,
+           295,
+           190
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/d2c377-sma-inverters-screenshot_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           663,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "SMA Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           687,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "SMA",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sma-australia.com.au/products/overview.html",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           345,
+           449,
+           295,
+           238
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/9d39b5-enphase-micro-inverter-screenshot.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-1",
+          "r": [
+           345,
+           711,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Enphase Micro Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-2",
+          "r": [
+           345,
+           735,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Enphase ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://enphase.com/en-au/products-and-services/microinverters",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           715,
+           449,
+           204,
+           255
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1535b3-sppro-series2i-familylogo.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-1",
+          "r": [
+           669,
+           728,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Selectronic Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-2",
+          "r": [
+           669,
+           752,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Selectronic ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.selectronic.com.au/sppro/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Solar Panels",
+        "w": 984,
+        "h": 449,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           101,
+           10,
+           133,
+           200
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/973dda-winaico-module-front-wsp-320mx-04-07.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           224,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Winaico",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           248,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Winaico solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Winaico",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.winaico.com/en/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-3-0-0-0",
+          "r": [
+           113,
+           316,
+           109,
+           49
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/8d7faa-logo-winaico-en.gif",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           402,
+           20,
+           180,
+           180
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/98f74a-screenshot-www-jasolar-com-2020-04-06-10-51-52.jpg",
+          "alt": "phon-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           345,
+           224,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "JA Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           345,
+           248,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on JA Solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "JA Solar",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.jasolar.com/html/en/en_hcm/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           672,
+           20,
+           289,
+           169
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/0f8a3e-jinko-solar-panels.png",
+          "alt": "jinko-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           669,
+           223,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Jinko Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           669,
+           247,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Jinko Solar Panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Jinko ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://jinkosolar.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Monitoring Kits",
+        "w": 984,
+        "h": 334,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           30,
+           20,
+           275,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/cff708-solaredge-monitoring.jpg",
+          "alt": "solaredge-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           242,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           266,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Edge ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-monitoring#/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           370,
+           20,
+           244,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/bebd68-solar-analytics-monitoring.png",
+          "alt": "solar-analytics-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           345,
+           242,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Analytics PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           345,
+           266,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Analytics ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaranalytics.com/au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Battery Systems",
+        "w": 984,
+        "h": 867,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           95,
+           20,
+           145,
+           229
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/a3605a-lg-battery-400x600.jpg",
+          "alt": "LG-Solar-battery",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           273,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "LG Chem Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           297,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "LG ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.lgenergy.com.au/products/battery",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-1-0-0-0",
+          "r": [
+           345,
+           70,
+           295,
+           126
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/aba935-byd-solar-battery-600px.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           345,
+           230,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "BYD Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-3",
+          "r": [
+           345,
+           254,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "BYD ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.byd.com/en/NewEnergy.html",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-1-0-0-0",
+          "r": [
+           669,
+           93,
+           295,
+           102
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1d19de-powerplus-life-premium-4833p-battery-768x265_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           669,
+           239,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "PowerPlus Energy Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-3",
+          "r": [
+           669,
+           263,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "PowerPlus Energy",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.powerplus-energy.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           456,
+           295,
+           295
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/deac61-sb-fr-solar-battery.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           775,
+           295,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           799,
+           295,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.fronius.com/en-au/australia/photovoltaics/expertise/storage-solutions",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "t": {
+      "kind": "accordion",
+      "open": -1,
+      "headH": 45,
+      "style": {
+       "ff": "Montserrat",
+       "fs": 14,
+       "lh": 24,
+       "fw": "700",
+       "fst": "normal",
+       "c": "rgb(42, 42, 42)",
+       "ta": "left",
+       "td": "none",
+       "tt": "none",
+       "ls": "0.28px",
+       "mt": 0,
+       "mb": 0,
+       "pl": 0,
+       "ml": 0,
+       "lst": "disc",
+       "pt": 0,
+       "pb": 0,
+       "bt": null,
+       "bb": null,
+       "headBg": "rgb(224, 224, 224)"
+      },
+      "plus": true,
+      "r": [
+       20,
+       503,
+       728,
+       224
+      ],
+      "parts": [
+       {
+        "label": "Inverters",
+        "w": 728,
+        "h": 868,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           20,
+           209,
+           209
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/54fd93-solar-edge-inverter.jpg",
+          "alt": "solar-edge-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           254,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           278,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solaredge",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-inverter/single-phase#/",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           277,
+           20,
+           174,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/3fe421-fronius-primo-inverter-400px.png",
+          "alt": "fronius-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           259,
+           266,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           259,
+           290,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius",
+              "c": "rgb(36, 103, 141)",
+              "href": "http://www.fronius.com/en-au/australia/photovoltaics/products/all-products/inverters/fronius-primo/fronius-primo-3-0-1",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           520,
+           20,
+           166,
+           221
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/83d99f-sungrow-hybrid-solar-inverter-sh5k-400px.jpg",
+          "alt": "sungrow-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           499,
+           265,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Sungrow Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           499,
+           289,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Sungrow ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sungrowpower.com.au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           473,
+           209,
+           135
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/d2c377-sma-inverters-screenshot_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           632,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "SMA Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           656,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "SMA",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sma-australia.com.au/products/overview.html",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           259,
+           473,
+           209,
+           169
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/9d39b5-enphase-micro-inverter-screenshot.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-1",
+          "r": [
+           259,
+           666,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Enphase Micro Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-2",
+          "r": [
+           259,
+           690,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Enphase ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://enphase.com/en-au/products-and-services/microinverters",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           501,
+           473,
+           204,
+           255
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1535b3-sppro-series2i-familylogo.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-1",
+          "r": [
+           499,
+           752,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Selectronic Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-2",
+          "r": [
+           499,
+           776,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Selectronic ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.selectronic.com.au/sppro/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Solar Panels",
+        "w": 728,
+        "h": 473,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           58,
+           10,
+           133,
+           200
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/973dda-winaico-module-front-wsp-320mx-04-07.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           224,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Winaico",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           248,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Winaico solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Winaico",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.winaico.com/en/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-3-0-0-0",
+          "r": [
+           70,
+           340,
+           109,
+           49
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/8d7faa-logo-winaico-en.gif",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           274,
+           20,
+           180,
+           180
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/98f74a-screenshot-www-jasolar-com-2020-04-06-10-51-52.jpg",
+          "alt": "phon-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           259,
+           224,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "JA Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           259,
+           248,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on JA Solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "JA Solar",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.jasolar.com/html/en/en_hcm/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           499,
+           20,
+           209,
+           122
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/0f8a3e-jinko-solar-panels.png",
+          "alt": "jinko-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           499,
+           177,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Jinko Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           499,
+           201,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Jinko Solar Panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Jinko ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://jinkosolar.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Monitoring Kits",
+        "w": 728,
+        "h": 378,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           20,
+           209,
+           151
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/cff708-solaredge-monitoring.jpg",
+          "alt": "solaredge-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           195,
+           209,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           243,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Edge ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-monitoring#/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           259,
+           20,
+           209,
+           170
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/bebd68-solar-analytics-monitoring.png",
+          "alt": "solar-analytics-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           259,
+           214,
+           209,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Analytics PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           259,
+           262,
+           209,
+           96
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Analytics ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaranalytics.com/au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Battery Systems",
+        "w": 728,
+        "h": 829,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           52,
+           20,
+           145,
+           229
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/a3605a-lg-battery-400x600.jpg",
+          "alt": "LG-Solar-battery",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           273,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "LG Chem Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           297,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "LG ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.lgenergy.com.au/products/battery",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-1-0-0-0",
+          "r": [
+           259,
+           70,
+           209,
+           90
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/aba935-byd-solar-battery-600px.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           259,
+           194,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "BYD Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-3",
+          "r": [
+           259,
+           218,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "BYD ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.byd.com/en/NewEnergy.html",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-1-0-0-0",
+          "r": [
+           499,
+           93,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1d19de-powerplus-life-premium-4833p-battery-768x265_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           499,
+           210,
+           209,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "PowerPlus Energy Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-3",
+          "r": [
+           499,
+           258,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "PowerPlus Energy",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.powerplus-energy.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           480,
+           209,
+           209
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/deac61-sb-fr-solar-battery.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           714,
+           209,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           738,
+           209,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 14,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.28px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.fronius.com/en-au/australia/photovoltaics/expertise/storage-solutions",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "m": {
+      "kind": "accordion",
+      "open": -1,
+      "headH": 45,
+      "style": {
+       "ff": "Montserrat",
+       "fs": 16,
+       "lh": 24,
+       "fw": "700",
+       "fst": "normal",
+       "c": "rgb(42, 42, 42)",
+       "ta": "left",
+       "td": "none",
+       "tt": "none",
+       "ls": "0.32px",
+       "mt": 0,
+       "mb": 0,
+       "pl": 0,
+       "ml": 0,
+       "lst": "disc",
+       "pt": 0,
+       "pb": 0,
+       "bt": null,
+       "bb": null,
+       "headBg": "rgb(224, 224, 224)"
+      },
+      "plus": true,
+      "r": [
+       20,
+       937,
+       350,
+       224
+      ],
+      "parts": [
+       {
+        "label": "Inverters",
+        "w": 350,
+        "h": 2137,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           64,
+           20,
+           222,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/54fd93-solar-edge-inverter.jpg",
+          "alt": "solar-edge-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           266,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           290,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solaredge",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-inverter/single-phase#/",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           88,
+           348,
+           174,
+           222
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/3fe421-fronius-primo-inverter-400px.png",
+          "alt": "fronius-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           20,
+           594,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           20,
+           618,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius",
+              "c": "rgb(36, 103, 141)",
+              "href": "http://www.fronius.com/en-au/australia/photovoltaics/products/all-products/inverters/fronius-primo/fronius-primo-3-0-1",
+              "target": "_blank"
+             },
+             {
+              "t": " ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           92,
+           676,
+           166,
+           221
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/83d99f-sungrow-hybrid-solar-inverter-sh5k-400px.jpg",
+          "alt": "sungrow-inverter",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           20,
+           921,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Sungrow Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           20,
+           945,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Sungrow ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sungrowpower.com.au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           1104,
+           310,
+           200
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/d2c377-sma-inverters-screenshot_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           1327,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "SMA Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           1351,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "SMA",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.sma-australia.com.au/products/overview.html",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           20,
+           1409,
+           310,
+           250
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/9d39b5-enphase-micro-inverter-screenshot.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-1",
+          "r": [
+           20,
+           1683,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Enphase Micro Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-1-2",
+          "r": [
+           20,
+           1707,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Enphase ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://enphase.com/en-au/products-and-services/microinverters",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           73,
+           1765,
+           204,
+           255
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1535b3-sppro-series2i-familylogo.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-1",
+          "r": [
+           20,
+           2044,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Selectronic Inverters",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-0-1-0-0-3-0-0-0-0-0-2-2",
+          "r": [
+           20,
+           2068,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Selectronic ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.selectronic.com.au/sppro/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Solar Panels",
+        "w": 350,
+        "h": 1044,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           109,
+           10,
+           133,
+           200
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/973dda-winaico-module-front-wsp-320mx-04-07.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           224,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Winaico",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           248,
+           310,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Winaico solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Winaico",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.winaico.com/en/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-0-3-0-0-0",
+          "r": [
+           121,
+           340,
+           109,
+           49
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/8d7faa-logo-winaico-en.gif",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           85,
+           413,
+           180,
+           180
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/98f74a-screenshot-www-jasolar-com-2020-04-06-10-51-52.jpg",
+          "alt": "phon-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           20,
+           617,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "JA Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           20,
+           641,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on JA Solar panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "JA Solar",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.jasolar.com/html/en/en_hcm/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-0-0-0-0",
+          "r": [
+           31,
+           699,
+           289,
+           169
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/0f8a3e-jinko-solar-panels.png",
+          "alt": "jinko-solar-panel",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-1",
+          "r": [
+           20,
+           902,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Jinko Solar Panels",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-1-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           20,
+           926,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on Jinko Solar Panels visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Jinko ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://jinkosolar.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Monitoring Kits",
+        "w": 350,
+        "h": 760,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           38,
+           20,
+           275,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/cff708-solaredge-monitoring.jpg",
+          "alt": "solaredge-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           242,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Edge PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           266,
+           310,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Edge ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaredge.com/products/pv-monitoring#/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-0-0-0-0",
+          "r": [
+           53,
+           348,
+           244,
+           198
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/bebd68-solar-analytics-monitoring.png",
+          "alt": "solar-analytics-pv-monitor",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-1",
+          "r": [
+           20,
+           570,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Solar Analytics PV Monitoring System",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-2-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           20,
+           618,
+           310,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Solar Analytics ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.solaranalytics.com/au/",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Battery Systems",
+        "w": 350,
+        "h": 1659,
+        "objects": [
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           103,
+           20,
+           145,
+           229
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/a3605a-lg-battery-400x600.jpg",
+          "alt": "LG-Solar-battery",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           273,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "LG Chem Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           297,
+           310,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "br": true
+             },
+             {
+              "t": "visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "LG ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.lgenergy.com.au/products/battery",
+              "target": "_blank"
+             },
+             {
+              "t": "website.",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-1-0-0-0",
+          "r": [
+           20,
+           429,
+           310,
+           133
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/aba935-byd-solar-battery-600px.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-2",
+          "r": [
+           20,
+           595,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "BYD Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-1-3",
+          "r": [
+           20,
+           619,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "BYD ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.byd.com/en/NewEnergy.html",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-1-0-0-0",
+          "r": [
+           20,
+           750,
+           310,
+           107
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/1d19de-powerplus-life-premium-4833p-battery-768x265_orig.png",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-2",
+          "r": [
+           20,
+           901,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "PowerPlus Energy Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-1-0-0-0-0-0-2-3",
+          "r": [
+           20,
+           949,
+           310,
+           72
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "PowerPlus Energy",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.powerplus-energy.com.au/products/",
+              "target": "_blank"
+             },
+             {
+              "t": " website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-0-0-0-0",
+          "r": [
+           20,
+           1132,
+           310,
+           310
+          ],
+          "z": "50",
+          "type": "image",
+          "src": "/assets/deac61-sb-fr-solar-battery.jpg",
+          "alt": "Picture",
+          "fit": "fill"
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-1",
+          "r": [
+           20,
+           1466,
+           310,
+           24
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "700",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "Fronius Battery Systems",
+              "c": "rgb(42, 42, 42)",
+              "b": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "c-0-2-0-0-0-0-0-0-2-0-1-0-3-1-0-0-3-0-0-0-0-0-0-2",
+          "r": [
+           20,
+           1490,
+           310,
+           48
+          ],
+          "z": "50",
+          "type": "text",
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "blocks": [
+           {
+            "tag": "p",
+            "st": {
+             "ff": "Montserrat",
+             "fs": 16,
+             "lh": 24,
+             "fw": "400",
+             "fst": "normal",
+             "c": "rgb(42, 42, 42)",
+             "ta": "center",
+             "td": "none",
+             "tt": "none",
+             "ls": "0.32px",
+             "mt": 0,
+             "mb": 0,
+             "pl": 0,
+             "ml": 0,
+             "lst": "disc",
+             "pt": 0,
+             "pb": 0,
+             "bt": null,
+             "bb": null
+            },
+            "runs": [
+             {
+              "t": "For more information on this product visit the ",
+              "c": "rgb(42, 42, 42)"
+             },
+             {
+              "t": "Fronius ",
+              "c": "rgb(36, 103, 141)",
+              "href": "https://www.fronius.com/en-au/australia/photovoltaics/expertise/storage-solutions",
+              "target": "_blank"
+             },
+             {
+              "t": "website",
+              "c": "rgb(42, 42, 42)"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "forms": {
+   "/contact": [
+    {
+     "y": 2096,
+     "submit": "SUBMIT",
+     "button": {
+      "bg": "rgb(225, 228, 230)",
+      "c": "rgb(0, 0, 0)",
+      "br": "0px"
+     },
+     "fields": [
+      {
+       "label": "Name",
+       "hint": "First",
+       "required": true
+      },
+      {
+       "label": "Name",
+       "hint": "Last",
+       "required": true
+      },
+      {
+       "label": "Email",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "Phone",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "I'd like to know more about",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "Comments",
+       "hint": "",
+       "required": true
+      }
+     ]
+    },
+    {
+     "y": 2096,
+     "submit": "SUBMIT",
+     "button": {
+      "bg": "rgb(225, 228, 230)",
+      "c": "rgb(0, 0, 0)",
+      "br": "0px"
+     },
+     "fields": [
+      {
+       "label": "Name",
+       "hint": "First",
+       "required": true
+      },
+      {
+       "label": "Name",
+       "hint": "Last",
+       "required": true
+      },
+      {
+       "label": "Email",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "Phone",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "I'm thinking of financing:",
+       "hint": "",
+       "required": true
+      },
+      {
+       "label": "Enquiry Details",
+       "hint": "",
+       "required": true
+      }
+     ]
+    }
+   ]
+  },
+  "menu": [
+   {
+    "label": "Home",
+    "href": "/",
+    "kids": []
+   },
+   {
+    "label": "Contact",
+    "href": "/contact",
+    "kids": []
+   },
+   {
+    "label": "Solar Power",
+    "href": null,
+    "kids": [
+     {
+      "label": "On Grid Solar Systems",
+      "href": "/on-grid-solar-systems"
+     },
+     {
+      "label": "Off Grid Solar Systems",
+      "href": "/off-grid-solar-systems"
+     },
+     {
+      "label": "Benefits",
+      "href": "/solar-power-benefits"
+     },
+     {
+      "label": "Products",
+      "href": "/solar-power-products"
+     },
+     {
+      "label": "Packages",
+      "href": "/solar-power-packages"
+     }
+    ]
+   },
+   {
+    "label": "Air Conditioning",
+    "href": null,
+    "kids": [
+     {
+      "label": "Split System",
+      "href": "/air-conditioning-split-systems"
+     },
+     {
+      "label": "Ducted Systems",
+      "href": "/air-conditioning-ducted-systems"
+     },
+     {
+      "label": "Evaporative Systems",
+      "href": "/air-conditioning-evaporative"
+     },
+     {
+      "label": "Packages",
+      "href": "/air-conditioning-packages"
+     }
+    ]
+   },
+   {
+    "label": "Electrical",
+    "href": null,
+    "kids": [
+     {
+      "label": "Lighting",
+      "href": "/electrical-lighting"
+     },
+     {
+      "label": "Wiring",
+      "href": "/electrical-wiring"
+     },
+     {
+      "label": "Design",
+      "href": "/electrical-design"
+     }
+    ]
+   },
+   {
+    "label": "News and Projects",
+    "href": null,
+    "kids": [
+     {
+      "label": "Solar System News",
+      "href": "/solar-system-news"
+     },
+     {
+      "label": "Airlec Solar Installations",
+      "href": "/airlec-solar-installations"
+     }
+    ]
+   },
+   {
+    "label": "About",
+    "href": "/about-will-campbell",
+    "kids": []
+   }
+  ]
+ },
  "menu": {
   "desktop": false,
   "tablet": true,

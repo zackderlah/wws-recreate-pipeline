@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
+import { findWidgets } from './widgets.mjs';
 const req = createRequire(new URL('../../../wws-recreation-pipeline/package.json', import.meta.url));
 const { chromium } = req('playwright');
 const a = Object.fromEntries(process.argv.slice(2).map(x => { const m = x.match(/^--([^=]+)=(.*)$/); return [m[1], m[2]]; }));
@@ -68,29 +69,48 @@ function collect({ rawHtml, siteRoot }) {
   const base = (el, over = {}) => ({ id: idOf(el), cls: 'w-object ww_element', r: R(el), parent: null, z: '50', isGroup: false, isSection: false, isFooter: !!footer?.contains(el), ...over });
   const border = s => { const w = [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(px); return w.some(Boolean) && !clear(s.borderTopColor) ? { w, c: s.borderTopColor, st: s.borderTopStyle } : undefined; };
   const textBox = el => { const g = document.createRange(); g.selectNodeContents(el); const r = g.getBoundingClientRect(); return r.width > 1 ? [Math.round(r.x), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)] : R(el); };
+  const clipOf = el => { let [x, y, w, h] = R(el), x2 = x + w, y2 = y + h; for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const [a, b, c, d] = R(e); if (c < 4 || d < 4) continue; x = Math.max(x, a); y = Math.max(y, b); x2 = Math.min(x2, a + c); y2 = Math.min(y2, b + d); } return x2 - x > 3 && y2 - y > 3 ? [x, y, x2 - x, y2 - y] : null; };
   const linkOf = el => el.closest('a[href]')?.getAttribute('href') || null;
 
   // ---- menu ----
   // Weebly's script folds items away, so read them from the source HTML; elsewhere use the header nav with the most links.
   const weebly = !!document.querySelector('.desktop-nav ul.wsite-menu-default');
   const linkCount = n => n.querySelectorAll('a[href]').length;
-  const nav = weebly ? null : [...(header || document).querySelectorAll('nav, [role=navigation]')].filter(n => linkCount(n) > 1).sort((a, b) => linkCount(b) - linkCount(a))[0];
+  const seenLinks = n => [...n.querySelectorAll('a[href]')].filter(x => vis(x) && (x.checkVisibility?.({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true }) ?? true)).length;
+  const nav = weebly ? null : [...(header || document).querySelectorAll('nav, [role=navigation]')].filter(n => linkCount(n) > 1).sort((a, b) => seenLinks(b) - seenLinks(a) || linkCount(b) - linkCount(a))[0];
   const list = weebly ? new DOMParser().parseFromString(rawHtml, 'text/html').querySelector('.desktop-nav ul.wsite-menu-default') : nav?.querySelector('ul');
-  const anchors = list ? [...list.querySelectorAll(':scope > li')].map(li => li.querySelector(':scope > a, :scope > * > a')).filter(Boolean) : nav ? [...nav.querySelectorAll('a[href]')] : [];
+  const anchors = list ? [...list.querySelectorAll(':scope > li')].map(li => li.querySelector(':scope > a, :scope > button, :scope > * > a')).filter(Boolean) : nav ? [...nav.querySelectorAll('a[href]')].filter(x => clear(getComputedStyle(x).backgroundColor)) : [];
+  const kidsOf = link => { const li = link.closest('li'); if (!li) return []; const seen = new Set(); return [...li.querySelectorAll('ul a[href], [class*=sub] a[href], .wsite-menu-wrap a[href]')].filter(x => x !== link).map(x => ({ label: clean(x.textContent).replace(/>$/, '').trim(), href: local(x.getAttribute('href')) })).filter(x => x.label && !seen.has(x.label + x.href) && seen.add(x.label + x.href)); };
   const menuItems = anchors.map(link => { // a parent with only a dropdown has no page of its own: point it at its first child (WWS menus are kept flat)
-    const h = link.getAttribute('href') || link.closest('li')?.querySelector('ul a[href]')?.getAttribute('href'); return { el: weebly ? null : link, label: clean(link.textContent).trim(), href: local(h) || '#' }; }).filter(m => m.label);
+    const h = link.getAttribute('href') || link.closest('li')?.querySelector('ul a[href]')?.getAttribute('href'); return { el: weebly ? null : link, label: clean(link.textContent).trim(), href: local(h) || '#', own: !!link.getAttribute('href'), kids: kidsOf(link) }; }).filter(m => m.label);
   const bar = weebly ? document.querySelector('.desktop-nav ul.wsite-menu-default') : (list || nav);
-  const burger = [...(header || document).querySelectorAll('.hamburger, .menu-toggle, .navbar-toggler, [class*=burger], button[aria-controls], button[aria-expanded]')].find(vis);
+  const burger = [...(header || document).querySelectorAll('.hamburger, .menu-toggle, .navbar-toggler, [class*=burger], [class*=responsive-container-open], [class*=menu-toggle], [class*=nav-toggle], [class*=menu-trigger], [class*=menu-button], button[aria-label*="menu" i], [role=button][aria-label*="menu" i], button[aria-controls], button[aria-expanded]')].filter(vis).find(e => !e.closest('li'));
   const barOn = !!bar && vis(bar) && [...bar.querySelectorAll('a')].some(vis); const burgerOn = !!burger;
   const menuParts = new Set();
   if (menuItems.length && (barOn || burgerOn)) {
-    const live = barOn ? [...bar.querySelectorAll('a')].filter(vis) : [];
+    const live = barOn ? [...bar.querySelectorAll('a, button')].filter(vis) : [];
     const items = menuItems.map(({ el: own, ...m }) => { const el = own ? (vis(own) ? own : null) : live.find(x => clean(x.textContent).trim().toLowerCase() === m.label.toLowerCase());
       return { ...m, level: 0, vis: !!el, st: tstyle(el || live[0] || document.body), box: el ? R(el) : [0, 0, 0, 0], tbox: el ? textBox(el) : [0, 0, 0, 0], bg: 'rgba(0, 0, 0, 0)' }; });
-    if (nav) for (const m of nav.querySelectorAll('a')) if (menuItems.some(i => i.el === m)) menuParts.add(m.closest('li') || m);
+    if (nav) for (const m of nav.querySelectorAll('a, button')) if (menuItems.some(i => i.el === m)) menuParts.add(m.closest('li') || m);
     if (nav) for (const u of nav.querySelectorAll('li ul, li > div')) if (menuParts.has(u.closest('li'))) menuParts.add(u);
     objs.push({ id: 'h-menu', cls: 'w-object ww_element menu', r: barOn ? R(bar) : R(burger), parent: null, z: '60', isGroup: false, isSection: false, isFooter: false, menu: { items, mobile: !barOn, iconColor: null } });
   }
+
+  // ---- widgets that WWS has an element for: read their parts out, each measured from its own panel or slide ----
+  let inWidget = 0;
+  const forced = (els, css, fn) => { const old = els.map(e => e.getAttribute('style')); for (const e of els) for (const [k, v] of Object.entries(css)) e.style.setProperty(k, v, 'important'); try { return fn(); } finally { els.forEach((e, i) => (old[i] === null ? e.removeAttribute('style') : e.setAttribute('style', old[i]))); } };
+  const partsOf = body => { const keep = objs.splice(0); inWidget++; const [bx, by, bw, bh] = R(body); walk({ children: [body] }, 1); inWidget--; const got = objs.splice(0); objs.push(...keep);
+    return { w: bw, h: bh, objects: got.map(o => ({ ...o, r: [o.r[0] - bx, o.r[1] - by, o.r[2], o.r[3]] })) }; };
+  const readWidget = (el, { kind, items }) => {
+    const chain = body => { const l = []; for (let e = body; e && e !== el; e = e.parentElement) l.push(e); return l; };
+    if (kind === 'slider') { const box = R(el); const s0 = items.map(i => R(i.body)); const shown = new Set(s0.filter(r => r[2] > 10 && r[0] >= box[0] - 5 && r[0] + r[2] <= box[0] + box[2] + 5).map(r => Math.round(r[0] / 20))).size;
+      const slides = items.map(({ body }) => forced([body], { opacity: '1', visibility: 'visible', display: getComputedStyle(body).display === 'none' ? 'block' : getComputedStyle(body).display }, () => partsOf(body)));
+      return { kind, perView: Math.max(1, shown), gap: shown > 1 ? Math.max(0, s0[1][0] - s0[0][0] - s0[0][2]) : 0, arrows: !!el.querySelector('[class*=arrow], [class*=next], [class*=prev], [aria-label*=ext]'), dots: !!el.querySelector('[class*=pagination], [class*=dots], [class*=indicator], [class*=bullet]'), slides }; }
+    const open = items.map(({ body, item }) => (item?.tagName === 'DETAILS' ? item.open : vis(body) && R(body)[3] > 4));
+    const hs = getComputedStyle(items[0].head); const label = firstText(items[0].head); let bgEl = items[0].head; while (bgEl && bgEl !== el.parentElement && clear(getComputedStyle(bgEl).backgroundColor)) bgEl = bgEl.parentElement;
+    const panels = items.map(({ head, body, item }) => { if (item?.tagName === 'DETAILS') { const was = item.open; item.open = true; const p = partsOf(body); const hh = R(head)[3]; if (!was) item.open = false; p.objects = p.objects.filter(o => !(o.r[1] < hh - 2)).map(o => ({ ...o, r: [o.r[0], o.r[1] - hh, o.r[2], o.r[3]] })); return { label: clean(head.textContent).trim(), ...p, h: p.h - hh }; }
+      return { label: clean(head.textContent).trim(), ...forced(chain(body), { display: 'block', height: 'auto', 'max-height': 'none', opacity: '1', visibility: 'visible', overflow: 'visible', transition: 'none', transform: 'none' }, () => partsOf(body)) }; });
+    return { kind, open: open.indexOf(true), headH: Math.round(R(items[0].head)[3] || 48), style: { ...tstyle(label), headBg: bgEl && bgEl !== el.parentElement ? getComputedStyle(bgEl).backgroundColor : null }, plus: /\+|plus/i.test(items[0].head.innerHTML + getComputedStyle(items[0].head, '::after').content), panels }; };
 
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'LINK', 'META', 'BR', 'TEMPLATE', 'LABEL']);
   const walk = (el, depth) => { for (const c of el.children) {
@@ -98,27 +118,30 @@ function collect({ rawHtml, siteRoot }) {
     if (repeat || SKIP.has(c.tagName) || menuParts.has(c) || c === burger || c.matches('#wsite-menus, .wsite-spacer, .mobile-nav, .hamburger, .screen-reader-text, .skip-link') || weebly && c.matches('.nav')) continue;
     const s = getComputedStyle(c); if (s.display === 'none' || srOnly(c)) continue;
     if (s.position === 'fixed' && !header?.contains(c)) continue;   // cookie bars, chat bubbles, back-to-top
-    if (R(c)[2] > 0 && (R(c)[0] + R(c)[2] <= 0 || R(c)[0] >= innerWidth)) continue;   // parked off screen (zero-size wrappers are walked)
+    if (!inWidget && R(c)[2] > 0 && (R(c)[0] + R(c)[2] <= 0 || R(c)[0] >= innerWidth)) continue;   // parked off screen (zero-size wrappers are walked)
+    if (header?.contains(c) && s.opacity === '0') continue;   // a phone menu waiting to be opened (elsewhere, 0 is usually an entrance animation)
     if (!vis(c)) { walk(c, depth + 1); continue; }   // zero-size wrappers can still hold floated or absolute content
+    const widget = !inWidget && window.__widgets?.get(c);
+    if (widget) { let n = null; try { n = readWidget(c, widget); } catch (e) { console.warn('widget', widget.kind, String(e)); } if (n && (n.panels || n.slides).some(p => p.objects.length)) { objs.push(base(c, { native: n })); continue; } }
     const href = linkOf(c);
     const boxed = !clear(s.backgroundColor) || !!border(s);
     if (c.tagName === 'A' && (c.classList.contains('wsite-button') || boxed && s.display !== 'inline' && R(c)[3] <= 90 && clean(c.textContent).trim().length > 0 && !c.querySelector('img,svg,div,p,h1,h2,h3,h4'))) { const inner = c.querySelector('.wsite-button-inner') || c; const h = local(c.getAttribute('href'));
       const st = { ...tstyle(inner), ta: 'center' }; const o = base(c, { bg: s.backgroundColor, radius: px(s.borderTopLeftRadius) ? s.borderTopLeftRadius : undefined, pad: [0, 0, 0, 0], vcenter: true,
         blocks: [{ tag: 'p', runs: [{ t: clean(inner.textContent).trim(), ...(h ? { href: h } : {}), c: st.c }], st, inner: null }] });
       const b = border(s); if (b) o.border = b; if (h) { o.links = [h]; o.wholeLink = true; } const t = c.getAttribute('target'); if (t) o.target = t; objs.push(o); continue; }
-    if (c.tagName === 'IMG') { if (c.naturalWidth < 2) continue; const o = base(c, { img: { src: c.currentSrc || c.src, alt: c.alt, box: R(c), natural: [c.naturalWidth, c.naturalHeight], fit: s.objectFit, pos: s.objectPosition } });
+    if (c.tagName === 'IMG') { if (c.naturalWidth < 2) continue; const cut = inWidget ? R(c) : clipOf(c); if (!cut) continue; const o = base(c, { r: cut, img: { src: c.currentSrc || c.src, alt: c.alt, box: R(c), natural: [c.naturalWidth, c.naturalHeight], fit: s.objectFit, pos: s.objectPosition } });
       for (let e = c; e; e = e.parentElement) if (getComputedStyle(e).filter !== 'none') { o.img.filtered = true; c.setAttribute('data-shot', o.id); break; }
       if (href) o.links = [local(href)]; objs.push(o); continue; }
     if (c.tagName === 'svg') { const [, , w, h] = R(c); if (w > 4 && h > 4) { const svg = c.cloneNode(true); const from = [c, ...c.querySelectorAll('*')], to = [svg, ...svg.querySelectorAll('*')];
       from.forEach((e, i) => { const t = getComputedStyle(e); to[i].setAttribute('style', `fill:${t.fill};stroke:${t.stroke};stroke-width:${t.strokeWidth};opacity:${t.opacity}`); });
-      for (const use of svg.querySelectorAll('use')) { const ref = document.querySelector(use.getAttribute('href') || use.getAttribute('xlink:href') || '#none'); if (ref) { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = ref.innerHTML; if (ref.getAttribute('viewBox') && !svg.getAttribute('viewBox')) svg.setAttribute('viewBox', ref.getAttribute('viewBox')); use.replaceWith(g); } }
+      for (const use of svg.querySelectorAll('use')) { const ref = document.querySelector(use.getAttribute('href') || use.getAttribute('xlink:href') || '#none'); if (ref) { const sym = ref.tagName.toLowerCase() === 'symbol' && ref.getAttribute('viewBox') && svg.getAttribute('viewBox'); const g = document.createElementNS('http://www.w3.org/2000/svg', sym ? 'svg' : 'g'); g.innerHTML = ref.innerHTML; if (sym) { g.setAttribute('viewBox', ref.getAttribute('viewBox')); for (const k of ['x', 'y', 'width', 'height']) if (use.getAttribute(k)) g.setAttribute(k, use.getAttribute(k)); } if (ref.getAttribute('viewBox') && !svg.getAttribute('viewBox')) svg.setAttribute('viewBox', ref.getAttribute('viewBox')); use.replaceWith(g); } }
       svg.setAttribute('width', w); svg.setAttribute('height', h); objs.push(base(c, { svg: svg.outerHTML, svgColor: s.fill, svgBox: R(c), ...(href ? { links: [local(href)] } : {}) })); } continue; }
     if (c.tagName === 'IFRAME') { if (R(c)[2] > 40 && R(c)[3] > 40) objs.push(base(c, { iframe: { src: c.src, box: R(c) } })); continue; }
     if (c.tagName === 'FORM' && c.querySelector('input:not([type=hidden]),textarea,select')) {
       const box = e => { const t = getComputedStyle(e); return { box: R(e), bg: t.backgroundColor, bw: t.borderTopWidth, bc: t.borderTopColor, bs: t.borderTopStyle, br: t.borderTopLeftRadius, st: tstyle(e), pad: [t.paddingTop, t.paddingRight, t.paddingBottom, t.paddingLeft].map(px) }; };
-      const fields = [...c.querySelectorAll('input,textarea,select')].filter(f => !['hidden', 'submit'].includes(f.type) && vis(f)).map(f => { const lab = f.closest('.wsite-form-field')?.querySelector('label');
-        return { tag: f.tagName.toLowerCase(), type: f.type, label: clean(lab?.textContent || f.placeholder || f.name).trim(), req: /\*/.test(lab?.textContent || ''), options: f.tagName === 'SELECT' ? [...f.options].map(x => x.text) : undefined, field: box(f), labelBox: lab && vis(lab) ? box(lab) : null }; });
-      const sub = [...c.querySelectorAll('.wsite-button, button, input[type=submit]')].find(vis);
+      const fields = [...c.querySelectorAll('input,textarea,select')].filter(f => !['hidden', 'submit'].includes(f.type) && vis(f)).map(f => { const lab = f.closest('.wsite-form-field')?.querySelector('label') || (f.id && c.querySelector(`label[for="${CSS.escape(f.id)}"]`)) || f.closest('label'); const seenLab = lab && vis(lab) && !srOnly(lab);
+        return { tag: f.tagName.toLowerCase(), type: f.type, label: clean(lab?.textContent || f.getAttribute('aria-label') || f.placeholder || f.name).replace(/\s*\*\s*$/, '').trim(), hint: f.placeholder || '', req: f.required || f.getAttribute('aria-required') === 'true' || /\*/.test(lab?.textContent || ''), options: f.tagName === 'SELECT' ? [...f.options].map(x => x.text) : undefined, field: box(f), labelBox: seenLab ? box(lab) : null }; });
+      const sub = [...c.querySelectorAll('.wsite-button')].find(vis) || [...c.querySelectorAll('button[type=submit], input[type=submit], button:not([type=button]), button')].find(vis);
       objs.push(base(c, { form: { fields, submitBox: sub ? box(sub) : null, submit: clean(sub?.textContent || sub?.value || '').trim() || 'Send', st: tstyle(c) } })); continue; }
 
     const img = bgUrl(s); const b = border(s);
@@ -159,16 +182,20 @@ for (const w of widths) {
   if (a.pause) await new Promise(r => setTimeout(r, +a.pause));
   for (let t = 0; ; t++) { try { await p.goto(a.url, { waitUntil: 'domcontentloaded', timeout: 60000 }); break; } catch (e) { if (t >= 3) throw e; await new Promise(r => setTimeout(r, 15000)); } }
   await p.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; const d = i.dataset.src || i.dataset.lazySrc || i.dataset.lazy || i.dataset.image; if (d && (!i.getAttribute('src') || i.src.startsWith('data:') || i.naturalWidth < 2)) i.src = /squarespace-cdn/.test(d) && !/format=/.test(d) ? d + '?format=1500w' : d; } });
   // slow scroll: scroll-reveal sections and third-party embeds only render once they have been in view
-  for (let y = 0; y < await p.evaluate(() => document.body.scrollHeight); y += 300) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(250); }
+  for (let y = 0; y < await p.evaluate(() => document.body.scrollHeight); y += 300) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(120); }
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(3000);
+  // on a busy machine styles and fonts can arrive late: wait until they are in and the page has stopped changing height
+  await p.evaluate(async () => { const css = () => [...document.querySelectorAll('link[rel=stylesheet]')].every(l => l.sheet || l.disabled || (l.media && !matchMedia(l.media).matches)); let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { const h = document.documentElement.scrollHeight; same = css() && h === last ? same + 1 : 0; last = h; await new Promise(r => setTimeout(r, 300)); } await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 4000))]); });
+  await p.evaluate(`window.__widgets = (${findWidgets})()`);
   result[w] = await p.evaluate(collect, { rawHtml, siteRoot: a.base });
   for (const o of result[w].objects) if (o.iframe) { try { const f = `poster-${o.id}-${w}.png`; const h = await p.evaluateHandle(src => [...document.querySelectorAll('iframe')].find(x => x.src === src), o.iframe.src);
     await h.asElement().scrollIntoViewIfNeeded(); await p.waitForTimeout(3000); await h.asElement().screenshot({ path: path.join(a.out, 'img', f), timeout: 15000 }); o.iframe.poster = f; } catch {} }
   // images restyled by a CSS filter (black and white, tint ...) are saved the way they look
   for (const o of result[w].objects) if (o.img?.filtered) { try { const loc = p.locator(`[data-shot="${o.id}"]`); await loc.scrollIntoViewIfNeeded(); const name = `look-${o.id}-${w}.png`; await loc.screenshot({ path: path.join(a.out, 'img', name), timeout: 15000 });
       const key = new URL(`/__look/${name}`, a.url).href; shots[key] = name; o.img.src = key; o.img.natural = [o.img.box[2], o.img.box[3]]; } catch {} }
-  for (const o of result[w].objects) for (const u of [o.img?.src, o.bgImage?.url]) if (u && !u.startsWith('data:') && !shots[u]) urls.add(u);
+  for (const o of result[w].objects.flatMap(o => [o, ...(o.native?.panels || o.native?.slides || []).flatMap(p => p.objects)])) for (const u of [o.img?.src, o.bgImage?.url]) if (u && !u.startsWith('data:') && !shots[u]) urls.add(u);
   await p.close();
 }
 // Load whichever of the site's families Google Fonts also offers (self-hosted copies can't be carried into WWS).

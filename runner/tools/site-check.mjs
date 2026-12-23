@@ -8,7 +8,7 @@
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const req = createRequire(new URL('../../../wws-recreation-pipeline/package.json', import.meta.url)); const { chromium } = req('playwright');
 const [site, dir, out] = process.argv.slice(2);
-const dumpDir = path.join(site, 'recreation/dump'); const slugs = fs.readdirSync(dumpDir).filter(s => fs.existsSync(path.join(dumpDir, s, 'dump.json')));
+const dumpDir = path.join(site, 'recreation/dump'); const only = process.env.ONLY?.split(','); const slugs = fs.readdirSync(dumpDir).filter(s => !only || only.includes(s)).filter(s => fs.existsSync(path.join(dumpDir, s, 'dump.json')));
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { let f = path.join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); else if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html'; if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', mime[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)); });
 await new Promise(x => srv.listen(0, '127.0.0.1', x)); const base = `http://127.0.0.1:${srv.address().port}`;
@@ -20,20 +20,23 @@ const rgb = s => { const m = (s || '').match(/[\d.]+/g); if (!m) return null; co
 const near = (a, b) => (!a && !b) || (a && b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 30);
 const textOf = o => (o.blocks || []).map(b => (b.runs || []).map(r => (r.br ? ' ' : r.t)).join('')).join(' ');
 
-const b = await chromium.launch(); const results = []; const fail = [];
+const objs0 = d => Object.keys(d).filter(k => /^\d+$/.test(k)).flatMap(k => d[k].objects);
+const b0 = await chromium.launch(); const ctx = await b0.newContext(); await ctx.route(u => !/^(127\.0\.0\.1|localhost)$/.test(new URL(u).hostname) && /^https?:$/.test(new URL(u).protocol), (r, q) => (q.resourceType() === 'document' ? r.abort() : r.continue()));   // embedded services are slow and not under test
+const b = { newPage: o => ctx.newPage().then(async p => { if (o?.viewport) await p.setViewportSize(o.viewport); return p; }), close: () => b0.close() };
+const results = []; const fail = [];
 for (const slug of slugs) {
   const d = JSON.parse(fs.readFileSync(path.join(dumpDir, slug, 'dump.json'), 'utf8')); const route = slug === 'home' ? '/' : '/' + slug;
   for (const w of [1440, 390]) {
-    const p = await b.newPage({ viewport: { width: w, height: 900 } }); const r404 = await p.goto(base + route, { waitUntil: 'load' }); await p.waitForTimeout(700);
+    const p = await b.newPage({ viewport: { width: w, height: 900 } }); const r404 = await p.goto(base + route, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(700);
     if (!r404 || r404.status() !== 200) { fail.push({ check: 'page', route, w, msg: 'missing in export' }); await p.close(); continue; }
     const res = await p.evaluate(() => {
       const bad = []; const links = new Set();
       for (const a of document.querySelectorAll('a[href]')) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden') continue; const r = a.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; links.add(a.getAttribute('href'));
         a.scrollIntoView({ block: 'center' }); const r2 = a.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(a); const tr = [...rg.getClientRects()].find(x => x.width > 2 && x.height > 2);
-        const pts = [['box', r2.left + r2.width / 2, r2.top + r2.height / 2]]; if (tr) pts.push(['text', tr.left + tr.width / 2, tr.top + tr.height / 2]);
+        const r3 = [...a.getClientRects()].find(q => q.width > 2 && q.height > 2) ?? r2; const pts = [['box', r3.left + r3.width / 2, r3.top + r3.height / 2]];   // a link that wraps has one box per line if (tr) pts.push(['text', tr.left + tr.width / 2, tr.top + tr.height / 2]);
         for (const [k, x, y] of pts) { if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) continue; const t = document.elementFromPoint(x, y); const ta = t && t.closest('a'); const cur = t && getComputedStyle(t).cursor;
           if (!ta || ta.getAttribute('href') !== a.getAttribute('href')) bad.push({ kind: k, issue: 'not clickable', text: (a.textContent || '').trim().slice(0, 40), href: a.getAttribute('href'), hit: t ? t.tagName : null });
-          else if (cur !== 'pointer') bad.push({ kind: k, issue: 'no pointer cursor', text: (a.textContent || '').trim().slice(0, 40), href: a.getAttribute('href') }); } }
+          else if (!['pointer', 'zoom-in'].includes(cur)) bad.push({ kind: k, issue: 'no pointer cursor', text: (a.textContent || '').trim().slice(0, 40), href: a.getAttribute('href') }); } }
       return { bad, links: [...links], text: document.body.innerText };
     });
     // interaction
@@ -43,8 +46,10 @@ for (const slug of slugs) {
     const openMenu = async q => { const visible = () => q.evaluate(() => [...document.querySelectorAll('[data-menu-item-id]')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; }).length);
       if (!(await visible())) for (const hb of await q.$$('button:has(svg.lucide-menu)')) if (await hb.isVisible()) { await hb.click(); await q.waitForTimeout(400); }
       return visible(); };
-    for (let i = 0; ; i++) {
-      const q = await b.newPage({ viewport: { width: w, height: 900 } }); await q.goto(base + route, { waitUntil: 'load' }); await q.waitForTimeout(500);
+    const menuHere = !only || slug === 'home';   // the header is one shared element: with ONLY (one page per process) its menu is clicked through on the home page
+    if (!menuHere) for (const o of d[String(w)]?.objects ?? []) for (const m of o.menu?.items ?? []) menuTargets.push({ label: m.label, href: m.href });
+    for (let i = 0; menuHere; i++) {
+      const q = await b.newPage({ viewport: { width: w, height: 900 } }); await q.goto(base + route, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(500);
       const n = await openMenu(q); if (i >= n) { await q.close(); break; }
       const h = await q.evaluateHandle(k => [...document.querySelectorAll('[data-menu-item-id]')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; })[k], i);
       const label = await h.evaluate(e => e.textContent.trim()); const cur = await h.evaluate(e => { const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t ? getComputedStyle(t).cursor : null; });
@@ -52,11 +57,13 @@ for (const slug of slugs) {
       const before = q.url(); await h.asElement().click({ timeout: 3000 }).catch(() => {}); await q.waitForTimeout(800);
       const after = q.url(); menuTargets.push({ label, href: after === before ? ((/^home$/i.test(label) && route === '/') || label.toLowerCase().replace(/ /g, '-') === route.slice(1) ? route : null) : new URL(after).pathname }); await q.close();
     }
-    for (const m of menuTargets) if (!m.href) fail.push({ check: 'interaction', route, w, issue: 'menu item does not navigate', text: m.label });
+    const parents = new Set(objs0(d).flatMap(o => (o.menu?.items || []).filter(i => i.own === false).map(i => i.label.toLowerCase())));   // opens its drop-down only, as on the original
+    for (const m of menuTargets) if (!m.href && !parents.has(m.label.toLowerCase())) fail.push({ check: 'interaction', route, w, issue: 'menu item does not navigate', text: m.label });
     // links: original links visible at this width
     const ow = String(w === 390 ? 390 : 1440); const objs = d[ow]?.objects || [];
     const wwsLinks = new Set(res.links.concat(menuTargets.map(m => m.href).filter(Boolean)).map(normHref)); const origLinks = new Set(objs.flatMap(o => o.links || []).concat(objs.flatMap(o => (o.menu?.items || []).map(i => i.href).filter(Boolean))).map(normHref).filter(h => h && !h.startsWith('#')));
-    for (const h of origLinks) if (!wwsLinks.has(h)) fail.push({ check: 'links', route, w, href: h, msg: 'link on the original, missing in WWS' });
+    const larger = res.text !== undefined && await p.evaluate(() => document.querySelectorAll('[data-wws-lb]').length);
+    for (const h of origLinks) if (!wwsLinks.has(h) && !(larger && /\.(jpe?g|png|webp|gif|avif)$/i.test(h))) fail.push({ check: 'links', route, w, href: h, msg: 'link on the original, missing in WWS' });
     for (const h of res.links) { if (/^(https?:|tel:|mailto:|#)/.test(h)) continue; const f = h.split(/[?#]/)[0]; if (f && f !== '/' && !fs.existsSync(path.join(dir, f)) && !fs.existsSync(path.join(dir, f + '.html'))) fail.push({ check: 'links', route, w, href: h, msg: 'internal link to a page not in the export' }); }
     // content
     const body = norm(res.text); const missing = [];

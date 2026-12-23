@@ -99,10 +99,28 @@ const decoCss = o => (o.blocks?.some(b => b.st?.bt || b.st?.bb) ? { ...decoBase(
 const decoBase = o => ({ 'background-color': o.bg, border: o.border ? undefined : undefined, 'border-width': o.border ? o.border.w.map(v => v + 'px').join(' ') : undefined, 'border-style': o.border?.st, 'border-color': o.border?.c, 'border-radius': o.radius, 'box-shadow': o.shadow, 'background-image': o.bgGrad });
 const tcss = st => st && ({ 'font-family': fontStack(st.ff), 'font-size': st.fs + 'px', 'line-height': st.lh === 'normal' ? 'normal' : st.lh + 'px', 'font-weight': faceOf(st.ff).weight ?? st.fw, 'font-style': (faceOf(st.ff).style ?? st.fst) !== 'normal' ? (faceOf(st.ff).style ?? st.fst) : undefined, color: st.c, 'text-align': st.ta === 'start' ? 'left' : st.ta, 'text-transform': st.tt !== 'none' ? st.tt : undefined, 'letter-spacing': st.ls !== 'normal' ? st.ls : undefined, 'margin-top': st.mt + 'px', 'margin-bottom': st.mb + 'px', 'border-top': st.bt || undefined, 'border-bottom': st.bb || undefined, 'padding-top': st.pt ? st.pt + 'px' : undefined, 'padding-bottom': st.pb ? st.pb + 'px' : undefined });
 
-function runsToData(runs) { if (!runs.some(r => !r.br && r.t.trim())) return [{ text: '\u00a0' }]; return runs.map(r => r.br ? { br: true } : { text: r.t, href: r.href ? localHref(null, r.href.replace(ORIGIN, '') || '/') : undefined, target: r.target, style: [r.b && 'font-weight:700', r.i && 'font-style:italic', r.u && 'text-decoration:underline', r.href && !r.u && 'text-decoration:none', r.c && `color:${r.c}`].filter(Boolean).join(';') || '' }); }
+function runsToData(runs) { if (!runs.some(r => !r.br && r.t.trim())) return [{ text: '\u00a0' }]; return runs.map(r => r.br ? { br: true } : { text: r.t, href: r.href ? localHref(null, r.href.replace(ORIGIN, '') || '/') : undefined, target: r.target || '_self', style: [r.b && 'font-weight:700', r.i && 'font-style:italic', r.u && 'text-decoration:underline', r.href && !r.u && 'text-decoration:none', r.c && `color:${r.c}`].filter(Boolean).join(';') || '' }); }
 const plain = runs => runs.map(r => r.br ? ' ' : r.t).join('').replace(/\s+/g, ' ').trim();
 
+// Widgets WWS has an element for travel beside the page: the page holds a picture in their place (native-<id>.*), and transform.js
+// swaps it for the real element after the import. Their pictures and text keep the measured place inside each panel or slide.
+const native = { widgets: {}, forms: {}, menu: null };
+const embedKind = u => (/youtube|youtu\.be|vimeo/i.test(u) ? 'video' : /google\.[a-z.]+\/maps|maps\.google/i.test(u) ? 'map' : /^https:/.test(u) ? 'embed' : null);
+const partOf = (slug, x) => { const c = { id: x.id, r: x.r, z: x.z }; if (x.menu || x.form || x.native) return null;
+  if (x.blocks) { const btn = x.links?.length === 1 && (x.bg || x.border) && x.r[3] <= 110; return { ...c, type: btn ? 'button' : 'text', bg: x.bg, radius: x.radius, border: x.border, pad: x.pad, href: btn ? localHref(null, x.links[0]) : undefined,
+    blocks: x.blocks.flatMap(b => (b.items ? b.items.map((i, k) => ({ tag: 'p', st: i.st, runs: [{ t: b.tag === 'ol' ? `${k + 1}. ` : '\u2022 ', c: i.st.c }, ...i.runs] })) : b.runs ? [{ tag: b.tag, st: b.st, runs: b.runs }] : [])) }; }
+  if (x.img) return { ...c, type: 'image', src: assetFor(slug, x.img.src), alt: x.img.alt, fit: x.img.fit, href: x.links?.[0] && localHref(null, x.links[0]) };
+  if (x.svg) return { ...c, type: 'image', src: svgAsset(x.svg), alt: '', fit: 'contain', href: x.links?.[0] && localHref(null, x.links[0]) };
+  if (x.bgImage?.url) return { ...c, type: 'image', src: assetFor(slug, x.bgImage.url), alt: '', fit: x.bgImage.size === 'contain' ? 'contain' : 'cover', back: true };
+  if (x.bg || x.border) return { ...c, type: 'box', bg: x.bg, border: x.border, radius: x.radius }; return null; };
+function nativeFor(slug, o, byBp) { // -> picture path, and the element's data in native.widgets
+  const name = `native-${slug.replace(/[^a-z0-9]/gi, '')}-${o.id}`.replace(/[^\w-]/g, '-').slice(0, 90); const per = {};
+  for (const bp of BPS) { const n = byBp[bp.k].get(o.id)?.native; if (n) per[bp.k] = { ...n, r: byBp[bp.k].get(o.id).r, panels: undefined, slides: undefined, parts: (n.panels || n.slides).map(p => ({ label: p.label, w: p.w, h: p.h, objects: p.objects.map(x => partOf(slug, x)).filter(Boolean) })) }; }
+  native.widgets[name] = { kind: o.native.kind, per }; const [, , w, h] = o.r;
+  fs.writeFileSync(path.join(assets, name + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#f3f4f6"/><text x="16" y="28" font-family="Arial" font-size="14" fill="#6b7280">${o.native.kind}: ${o.native.panels ? o.native.panels.map(p => p.label).join(' | ').replace(/[<&>]/g, ' ').slice(0, 200) : o.native.slides.length + ' slides'}</text></svg>`);
+  return '/assets/' + name + '.svg'; }
 function classify(o) {
+  if (o.native) return 'native';
   if (o.menu) return 'menu'; if (o.form) return 'form'; if (o.iframe) return 'embed';
   if (o.blocks && o.links?.length === 1 && (o.bg || o.border) && o.r[3] <= 110 && plain(o.blocks.flatMap(b => b.runs ?? b.items?.flatMap(i => i.runs) ?? [])).length < 60) return 'button';
   if (o.blocks) return 'text'; if (o.img) return 'image'; if (o.svg) return 'svg';
@@ -147,7 +165,8 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
   // A full-width box/image that exactly covers its band becomes the band's own (WWS section) background.
   const bandBg = bands.map((members, bi) => { const d = BPS[0]; const st = startOf(bi, d), en = endOf(bi, d); if (st === null) return null;
     const cands = members.filter(x => ['box', 'image', 'bgimage'].includes(x.type)).map(x => ({ x, ob: byBp.d.get(x.o.id) })).filter(({ ob }) => ob && ob.r[0] <= 1 && ob.r[2] >= d.w - 2 && Math.abs(ob.r[1] - st) <= 3 && Math.abs(ob.r[1] + ob.r[3] - en) <= 3);
-    return cands.sort((p, q) => (+p.ob.z || 0) - (+q.ob.z || 0))[0] ?? null; });
+    cands.sort((p, q) => (+p.ob.z || 0) - (+q.ob.z || 0)); if (!marked) return cands[0] ?? null;
+    const pic = cands.findLast(c => c.x.type !== 'box' || c.ob.bgImage?.url); const pick = pic ?? cands.at(-1) ?? null; if (pick) pick.under = cands.filter(c => c !== pick && (+c.ob.z || 0) <= (+pick.ob.z || 0)).map(c => c.x); return pick; });   // a photo covers the colour under it
   bands.forEach((members, bi) => {
     const bandCls = bandMode === 'single' ? (scopeKey === 'h' ? 'band-header' : 'band-footer') : `b-${scopeKey}-${bi}`; const objs = [];
     const bgPick = bandBg[bi];
@@ -165,7 +184,7 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
       if (!hasBackdrop) for (const bp of BPS) rule(`.${bandCls}`, bp, { 'background-color': pageBg }); }
     const allMembersFor = members;
     overlapsOthers = (id, ob, bp) => allMembersFor.some(x => { if (x.o.id === id) return false; const r = byBp[bp.k].get(x.o.id)?.r; return r && r[0] < ob.r[0] + ob.r[2] && r[0] + r[2] > ob.r[0] && r[1] < ob.r[1] + ob.r[3] - 1 && r[1] + r[3] > ob.r[1] + 1; });
-    const allMembers = members; members = members.filter(x => x !== bgPick?.x);
+    const allMembers = members; members = members.filter(x => x !== bgPick?.x && !bgPick?.under?.includes(x));
     const tops = {}; for (const bp of BPS) { const ys = members.map(x => byBp[bp.k].get(x.o.id)).filter(Boolean).map(o => o.r[1]); tops[bp.k] = ys.length ? Math.min(...ys) : null; }
     out.bands.push({ cls: bandCls, members: allMembers, tops, starts: {} });
     // WWS's mobile snapshot crashes when text hidden at that width follows anything but text (it re-aligns "the last text").
@@ -184,9 +203,11 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
       if (type === 'bgimage') { item.src = assetFor(slug, o.bgImage.url); item.alt = ''; if (o.links?.length) item.href = o.links[0].replace(ORIGIN, '') || '/'; }
       if (type === 'box' && o.bgImage?.url) { item.src = assetFor(slug, o.bgImage.url); item.alt = ''; }
       if (type === 'svg') { item.src = svgAsset(o.svg); item.alt = ''; if (o.links?.length) item.href = o.links[0].replace(ORIGIN, '') || '/'; }
-      if (type === 'menu') { item.items = o.menu.items.filter(i => i.level === 0).map(i => ({ label: i.label, href: i.href.replace(ORIGIN, '') || '/' })); const icon = [...BPS].map(bp => byBp[bp.k].get(o.id)?.menu?.icon).find(Boolean); item.icon = icon ? assetFor(slug, icon) : hamburger(); }
-      if (type === 'form') { item.fields = o.form.fields.map((f, i) => ({ lcls: `fl-${i}`, fcls: `ff-${i}`, tag: f.tag === 'textarea' || f.tag === 'select' ? f.tag : 'input', type: f.type === 'text' && /mail/i.test(f.label || '') ? 'email' : f.type === 'text' && /phone/i.test(f.label || '') ? 'tel' : f.type, label: f.label || '', name: (f.label || f.type).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), required: f.req, options: f.options })); item.submit = o.form.submit; }
-      if (type === 'embed') { item.src = posterFor(slug, o); item.alt = o.iframe.src.includes('google.com/maps') ? 'Map' : 'Embedded content'; item.href = o.iframe.src.includes('google.com/maps') ? o.iframe.src.replace('/embed?', '?').replace('output=embed', '') : o.iframe.src; }
+      if (type === 'menu') { if (o.menu.items.some(i => i.kids)) native.menu = o.menu.items.filter(i => i.level === 0).map(i => ({ label: i.label, href: i.own ? i.href.replace(ORIGIN, '') || '/' : null, kids: i.kids || [] })); item.items = o.menu.items.filter(i => i.level === 0).map(i => ({ label: i.label, href: i.href.replace(ORIGIN, '') || '/' })); const icon = [...BPS].map(bp => byBp[bp.k].get(o.id)?.menu?.icon).find(Boolean); item.icon = icon ? assetFor(slug, icon) : hamburger(); }
+      if (type === 'form') { item.fields = o.form.fields.map((f, i) => ({ lcls: `fl-${i}`, fcls: `ff-${i}`, tag: f.tag === 'textarea' || f.tag === 'select' ? f.tag : 'input', type: f.type === 'text' && /mail/i.test(f.label || '') ? 'email' : f.type === 'text' && /phone/i.test(f.label || '') ? 'tel' : f.type, label: f.label || '', name: (f.label || f.type).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), required: f.req, options: f.options })); item.submit = o.form.submit;
+        (native.forms[route(slug)] ??= []).push({ y: o.r[1], submit: o.form.submit, button: o.form.submitBox && { bg: o.form.submitBox.bg, c: o.form.submitBox.st.c, br: o.form.submitBox.br }, fields: o.form.fields.map(f => ({ label: f.label, hint: f.hint || '', required: !!f.req })) }); }
+      if (type === 'native') { item.src = nativeFor(slug, o, byBp); item.alt = o.native.kind; }
+      if (type === 'embed') { item.src = posterFor(slug, o); { const kind = embedKind(o.iframe.src); if (kind) native.widgets[path.basename(item.src).replace(/\.\w+$/, '')] = { kind, src: o.iframe.src }; } item.alt = o.iframe.src.includes('google.com/maps') ? 'Map' : 'Embedded content'; item.href = o.iframe.src.includes('google.com/maps') ? o.iframe.src.replace('/embed?', '?').replace('output=embed', '') : o.iframe.src; }
       objs.push(item);
       const icon = (type === 'text' || type === 'button') && BPS.map(bp => byBp[bp.k].get(o.id)).find(x => x?.bgImage?.url);
       if (icon) { const ic = `o-${scopeKey}-${o.id}-icon`; objs.push({ type: 'bgimage', cls: `o ${ic}`, src: assetFor(slug, icon.bgImage.url), alt: '' });
@@ -225,7 +246,7 @@ function buildScope(scopeKey, slug, filter, bandMode, frame = null) {
               rule(`${sel} > :nth-child(${i + 1})`, bp, { flex: 'none', width: b.box[2] + 'px', 'margin-left': `${b.box[0] - (same ? prev.box[0] + prev.box[2] : ob.r[0])}px`, 'margin-top': '0px', 'margin-bottom': `${nextRow && lastInRow ? nextRow.box[1] - (b.box[1] + b.box[3]) : 0}px` }); });
           }
         }
-        if (type === 'image' || type === 'bgimage' || (type === 'box' && ob.bgImage?.url) || type === 'svg' || type === 'embed') rule(`${sel} img`, bp, imgFit(ob, type));
+        if (type === 'image' || type === 'bgimage' || (type === 'box' && ob.bgImage?.url) || type === 'svg' || type === 'embed' || type === 'native') rule(`${sel} img`, bp, imgFit(ob, type));
         if (type === 'menu') menuCss(sel, bp, ob);
         if (type === 'form') formCss(sel, bp, ob);
       }
@@ -248,7 +269,7 @@ function zFor(o, ob, type, bp) {
 }
 function imgFit(o, type) {
   const box = o.r;
-  if (type === 'svg' || type === 'embed') return { width: '100%', height: '100%', 'object-fit': 'contain' };
+  if (type === 'svg' || type === 'embed' || type === 'native') return { width: '100%', height: '100%', 'object-fit': 'contain' };
   if (type === 'bgimage' || type === 'box') { const sz = o.bgImage.size; const fit = sz === 'cover' ? 'cover' : sz === 'contain' ? 'contain' : sz.includes('100%') ? 'fill' : 'none';
     return { width: '100%', height: '100%', 'object-fit': fit === 'none' ? 'contain' : fit, 'object-position': o.bgImage.pos, ...(type === 'box' ? { position: 'absolute', inset: '0' } : {}) }; }
   const [ix, iy, iw, ih] = o.img.box, [nw, nh] = o.img.natural;
@@ -322,6 +343,7 @@ for (const bp of BPS) rule('.site-footer', bp, { position: 'relative' });
 const gf = [...usedFaces].map(([fam, set]) => `family=${fam.replace(/ /g, '+')}:ital,wght@${[...set].sort().join(';')}`);
 if (gf.length) content.site.fonts = [...new Set([...(content.site.fonts || []), `https://fonts.googleapis.com/css2?${gf.join('&')}&display=swap`])];
 fs.writeFileSync(path.join(SITE, 'src/cms/content.json'), JSON.stringify(content, null, 2));
+fs.writeFileSync(path.join(SITE, 'recreation/native.json'), JSON.stringify(native));
 const bodyBg = home[1440].bodyBg;
 let out = `/* Generated from the live WebWave site's measured layout (webwave-to-astro.mjs). Layout only; copy lives in src/cms/content.json. */\n`;
 out += `*{box-sizing:border-box}body{margin:0;background:${bodyBg === 'rgba(0, 0, 0, 0)' ? '#fff' : bodyBg};font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}.o p,.o h1,.o h2,.o h3,.o h4,.o h5,.o h6,.o ul,.o ol{margin:0}.o a{color:inherit}.o img{display:block}.band,.site-header,.site-footer{width:100%;overflow:visible}.band-header,.band-footer{height:100%}.menu-icon{display:none;background:none;border:0;padding:0;cursor:pointer}\n`;

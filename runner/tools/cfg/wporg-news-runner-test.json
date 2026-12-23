@@ -1,10 +1,186 @@
 {
  "name": "wporg-news-runner-test",
  "repoUrl": "https://github.com/zackderlah/wporg-news-runner-test-wws",
+ "native": {
+  "widgets": {},
+  "forms": {
+   "/2003-04-publicity-and-validation": [
+    {
+     "y": 972,
+     "submit": "Subscribe",
+     "button": {
+      "bg": "rgb(62, 88, 225)",
+      "c": "rgb(255, 255, 255)",
+      "br": "0px"
+     },
+     "fields": [
+      {
+       "label": "Email Address",
+       "hint": "Email Address",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "/2003-04-welcome": [
+    {
+     "y": 887,
+     "submit": "Subscribe",
+     "button": {
+      "bg": "rgb(62, 88, 225)",
+      "c": "rgb(255, 255, 255)",
+      "br": "0px"
+     },
+     "fields": [
+      {
+       "label": "Email Address",
+       "hint": "Email Address",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "/": [
+    {
+     "y": 2367,
+     "submit": "Subscribe",
+     "button": {
+      "bg": "rgb(62, 88, 225)",
+      "c": "rgb(255, 255, 255)",
+      "br": "0px"
+     },
+     "fields": [
+      {
+       "label": "Email Address",
+       "hint": "Email Address",
+       "required": true
+      }
+     ]
+    }
+   ]
+  },
+  "menu": [
+   {
+    "label": "Showcase",
+    "href": "https://wordpress.org/showcase/",
+    "kids": []
+   },
+   {
+    "label": "Plugins",
+    "href": "https://wordpress.org/plugins/",
+    "kids": []
+   },
+   {
+    "label": "Themes",
+    "href": "https://wordpress.org/themes/",
+    "kids": []
+   },
+   {
+    "label": "Hosting",
+    "href": "https://wordpress.org/hosting/",
+    "kids": []
+   },
+   {
+    "label": "News",
+    "href": "/",
+    "kids": []
+   },
+   {
+    "label": "Resources",
+    "href": null,
+    "kids": [
+     {
+      "label": "Learn WordPress",
+      "href": "https://learn.wordpress.org/"
+     },
+     {
+      "label": "Documentation",
+      "href": "https://wordpress.org/documentation/"
+     },
+     {
+      "label": "Education",
+      "href": "https://wordpress.org/education/"
+     },
+     {
+      "label": "Forums",
+      "href": "https://wordpress.org/support/forums/"
+     },
+     {
+      "label": "Developers",
+      "href": "https://developer.wordpress.org/"
+     },
+     {
+      "label": "Blocks",
+      "href": "https://wordpress.org/blocks/"
+     },
+     {
+      "label": "Patterns",
+      "href": "https://wordpress.org/patterns/"
+     },
+     {
+      "label": "Photos",
+      "href": "https://wordpress.org/photos/"
+     },
+     {
+      "label": "Openverse ↗︎",
+      "href": "https://openverse.org/"
+     },
+     {
+      "label": "WordPress.tv ↗︎",
+      "href": "https://wordpress.tv/"
+     }
+    ]
+   },
+   {
+    "label": "About",
+    "href": null,
+    "kids": [
+     {
+      "label": "About WordPress",
+      "href": "https://wordpress.org/about/"
+     },
+     {
+      "label": "Make WordPress",
+      "href": "https://make.wordpress.org/"
+     },
+     {
+      "label": "Events",
+      "href": "https://events.wordpress.org/"
+     },
+     {
+      "label": "Five for the Future",
+      "href": "https://wordpress.org/five-for-the-future/"
+     },
+     {
+      "label": "Enterprise",
+      "href": "https://wordpress.org/enterprise/"
+     },
+     {
+      "label": "Gutenberg ↗︎",
+      "href": "https://wordpress.org/gutenberg/"
+     },
+     {
+      "label": "Job Board ↗︎",
+      "href": "https://jobs.wordpress.net/"
+     }
+    ]
+   },
+   {
+    "label": "Merch ↗︎",
+    "href": "https://mercantile.wordpress.org/?utm_source=wordpress.org&utm_medium=header&utm_campaign=global-nav",
+    "kids": []
+   },
+   {
+    "label": "Get WordPress",
+    "href": "https://wordpress.org/download/",
+    "kids": []
+   }
+  ]
+ },
  "menu": {
   "desktop": false,
-  "tablet": false,
-  "mobile": false
+  "tablet": true,
+  "mobile": true
  },
  "verticalMenus": [],
  "hovers": []
